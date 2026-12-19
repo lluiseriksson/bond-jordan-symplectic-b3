@@ -477,7 +477,7 @@ Consequently, $Y^{(k)}$ is a nonzero scalar multiple of the distinguished genera
 \end{proposition}
 
 \begin{proof}
-Because $P_1$ and $P_2$ represent $s\,\phi_0(\sum_{j=1}^{k+1} x_j \otimes p_{j,k+1})$ and $-s\,\psi_0(q_{k+1})$ respectively, differentiating via the formulas for $\partial_\ell \phi_0$ and $\partial_\ell \psi_0$ in \cite[Sec.~5]{BJ13} yields, for $1 \le \ell \le k+1$:
+Because $P_1$ and $P_2$ represent $s\,\phi_0(\sum_{j=1}^{k+1} x_j \otimes p_{j,k+1})$ and $+s\,\psi_0(q_{k+1})$ respectively, differentiating via the formulas for $\partial_\ell \phi_0$ and $\partial_\ell \psi_0$ in \cite[Sec.~5]{BJ13} yields, for $1 \le \ell \le k+1$:
 \begin{align*}
   \partial_\ell Y^{(k)}
   &= s(k+1)\Bigl(J_k(p_{\ell,k+1}) + \sum_{j=1}^{k+1}[x_j, p_{j,k+1} \wedge dx_{\ell+n}]\Bigr)
@@ -487,7 +487,7 @@ Because $P_1$ and $P_2$ represent $s\,\phi_0(\sum_{j=1}^{k+1} x_j \otimes p_{j,k
 \end{align*}
 where we used $\psi_0(p_{\ell,k+1}) = J_k(p_{\ell,k+1})$ (\cite[Lem.~5.5]{BJ13}) and the hook alternating relation $\alpha_{k,0,m} = \sum_{j=1}^{k+1}[x_j, p_{j,k+1} \wedge dx_m] - [x_m, a_{k+1}] \equiv 0 \pmod{L_4}$ (\cite[Lem.~5.3]{BJ13}, which follows because the expression is alternating in $k+2$ generators of a free algebra, cf.\ \cite[Lem.~5.1]{AJ}). For $k+2 \le \ell \le 2n$, $\partial_\ell q_{k+1} = 0$ and only $\pm s(k+1)\alpha_{k,0,\ell\pm n} \equiv 0$ remains.
 
-This agrees with the exact checks in \texttt{scripts/verify\_zero\_float.py} (at $(n,k)=(3,1)$, $\partial_1 Y^{(1)} = -6[x_2,\omega] = 6 J_1(-dx_2)$, $\partial_2 Y^{(1)} = 6[x_1,\omega] = 6 J_1(dx_1)$, and $\partial_\ell Y^{(1)} = 0$ for $3 \le \ell \le 6$) and the independent exact mod-$p$ check at $(n,k)=(4,3)$ ($\partial_1 Y^{(3)} \equiv 20\, J_3(p_{1,4}) \pmod{L_4}$). Since the Arbesfeld-Jordan decomposition $B_3(A_{2n}) \cong \bigoplus_{i=1}^n \G_{\underline{(2,1^{2i-1})}}$ has no translation-singular vectors of even total associative degree $k+3$, the derivative identity uniquely identifies $Y^{(k)}$ up to scalar with $\by_{k,0}$ inside $\F_{(1^k)}$ (cf.\ \cite[Thm.~5.2]{BJ13}).
+This agrees with the exact checks in \texttt{scripts/verify\_zero\_float.py} (at $(n,k)=(3,1)$, $\partial_1 Y^{(1)} = -6[x_2,\omega] = 6 J_1(-dx_2)$, $\partial_2 Y^{(1)} = 6[x_1,\omega] = 6 J_1(dx_1)$, and $\partial_\ell Y^{(1)} = 0$ for $3 \le \ell \le 6$) and the independent exploratory mod-$p$ check at $(n,k)=(4,3)$ ($\partial_1 Y^{(3)} \equiv 20\, J_3(p_{1,4}) \pmod{L_4}$, not part of the manifest script). Since the Arbesfeld-Jordan decomposition $B_3(A_{2n}) \cong \bigoplus_{i=1}^n \G_{\underline{(2,1^{2i-1})}}$ has no translation-singular vectors of even total associative degree $k+3$, the derivative identity uniquely identifies $Y^{(k)}$ up to scalar with $\by_{k,0}$ inside $\F_{(1^k)}$ (cf.\ \cite[Thm.~5.2]{BJ13}).
 \end{proof}
 
 \begin{corollary}[Concrete disproof at $2n = 6$]\label{cor:n3-counterexample}
@@ -495,7 +495,7 @@ For $n = 3$ and $k = 1$, let $w_y := x_1 x_{n+3} x_2 x_3 = x_1 x_6 x_2 x_3$ and 
 \[
   \ell_y(Y^{(1)}) = -2 \neq 0.
 \]
-Furthermore, in weight $(1,1,0)$ and total associative degree $4$ ($48$ words), exact sparse Gaussian elimination over $\QQ$ yields $\dim B_3(A_6) = 16$ and $\dim B_3(A'_6) = 15$, so $\ker = 1 = \dim X_1[1]$ and the irreducible factor $Y_1/X_1 \cong X_2$ survives with exact dimension $1$. Since Conjecture~1.9 at $n = 3$ lists only $\F_{(2,1)}$, $U_1$, and $Z_1/X_1 \cong X_0$, this unconditionally refutes the remark after Conjecture~1.9 for $2n = 6$.
+Furthermore, in weight $(1,1,0)$ and total associative degree $4$ ($48$ words), exact sparse Gaussian elimination over $\QQ$ yields $\dim B_3(A_6) = 16$ and $\dim B_3(A'_6) = 15$, so $\ker = 1 = \dim X_1[1]$ and the irreducible factor $Y_1/X_1 \cong X_2$ survives with exact dimension $1$ (note that $\G_{\underline{(2,1^3)}}$ and $\G_{\underline{(2,1^5)}}$ start in total associative degrees $5$ and $7$, respectively, so this degree-$4$ conclusion requires no higher-$s$ assumption). Since Conjecture~1.9 at $n = 3$ lists only $\F_{(2,1)}$, $U_1$, and $Z_1/X_1 \cong X_0$, this unconditionally refutes the remark after Conjecture~1.9 for $2n = 6$.
 \end{corollary}
 
 \subsection{Universal Homomorphism Proof for All $n \ge 3$ and Odd $1 \le k \le n-2$}
