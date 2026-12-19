@@ -1,0 +1,469 @@
+{
+  "branching_sp2n": {
+    "2": {
+      "1": {
+        "(1^1)": 1,
+        "(2,1^1)": 1
+      },
+      "3": {
+        "(1^1)": 1
+      }
+    },
+    "3": {
+      "1": {
+        "(1^1)": 1,
+        "(2,1^1)": 1
+      },
+      "3": {
+        "(1^1)": 1,
+        "(1^3)": 1,
+        "(2,1^1)": 1
+      },
+      "5": {
+        "(1^1)": 1
+      }
+    },
+    "4": {
+      "1": {
+        "(1^1)": 1,
+        "(2,1^1)": 1
+      },
+      "3": {
+        "(1^1)": 1,
+        "(1^3)": 1,
+        "(2,1^1)": 1,
+        "(2,1^3)": 1
+      },
+      "5": {
+        "(1^1)": 1,
+        "(1^3)": 1,
+        "(2,1^1)": 1
+      },
+      "7": {
+        "(1^1)": 1
+      }
+    },
+    "5": {
+      "1": {
+        "(1^1)": 1,
+        "(2,1^1)": 1
+      },
+      "3": {
+        "(1^1)": 1,
+        "(1^3)": 1,
+        "(2,1^1)": 1,
+        "(2,1^3)": 1
+      },
+      "5": {
+        "(1^1)": 1,
+        "(1^3)": 1,
+        "(1^5)": 1,
+        "(2,1^1)": 1,
+        "(2,1^3)": 1
+      },
+      "7": {
+        "(1^1)": 1,
+        "(1^3)": 1,
+        "(2,1^1)": 1
+      },
+      "9": {
+        "(1^1)": 1
+      }
+    }
+  },
+  "differential_identities": {
+    "y_n_minus_1_fedosov": [
+      {
+        "fedosov_sum_zero": true,
+        "n": 2
+      },
+      {
+        "fedosov_sum_zero": true,
+        "n": 4
+      },
+      {
+        "fedosov_sum_zero": true,
+        "n": 6
+      }
+    ],
+    "z_k_identities": [
+      {
+        "coeff_d_eta": -4,
+        "coeff_omega_qk": -2,
+        "derivatives_verified": 6,
+        "exact_match": true,
+        "k": 3,
+        "n": 3
+      },
+      {
+        "coeff_d_eta": -6,
+        "coeff_omega_qk": -4,
+        "derivatives_verified": 8,
+        "exact_match": true,
+        "k": 3,
+        "n": 4
+      },
+      {
+        "coeff_d_eta": -8,
+        "coeff_omega_qk": -6,
+        "derivatives_verified": 10,
+        "exact_match": true,
+        "k": 3,
+        "n": 5
+      },
+      {
+        "coeff_d_eta": -10,
+        "coeff_omega_qk": -8,
+        "derivatives_verified": 12,
+        "exact_match": true,
+        "k": 3,
+        "n": 6
+      },
+      {
+        "coeff_d_eta": -6,
+        "coeff_omega_qk": -2,
+        "derivatives_verified": 12,
+        "exact_match": true,
+        "k": 5,
+        "n": 6
+      }
+    ]
+  },
+  "dimension_table": [
+    {
+      "arith": "exact_Q",
+      "deg": 4,
+      "diff": 0,
+      "dim_B3_A": 5,
+      "dim_B3_Aprime": 4,
+      "ker_dim": 1,
+      "n": 2,
+      "note": "X_1",
+      "pred_B3_A": 5,
+      "weight": [
+        2,
+        0
+      ],
+      "words": 16
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 4,
+      "diff": 0,
+      "dim_B3_A": 8,
+      "dim_B3_Aprime": 6,
+      "ker_dim": 2,
+      "n": 2,
+      "note": "X_1 + Y_1/X_1",
+      "pred_B3_A": 8,
+      "weight": [
+        1,
+        1
+      ],
+      "words": 24
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 4,
+      "diff": 0,
+      "dim_B3_A": 12,
+      "dim_B3_Aprime": 9,
+      "ker_dim": 3,
+      "n": 2,
+      "note": "X_1 + Y_1/X_1 (Z_1/X_1 survives)",
+      "pred_B3_A": 12,
+      "weight": [
+        0,
+        0
+      ],
+      "words": 36
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 5,
+      "diff": 0,
+      "dim_B3_A": 5,
+      "dim_B3_Aprime": 4,
+      "ker_dim": 1,
+      "n": 2,
+      "note": "X_1[2]",
+      "pred_B3_A": 5,
+      "weight": [
+        3,
+        0
+      ],
+      "words": 25
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 5,
+      "diff": 0,
+      "dim_B3_A": 10,
+      "dim_B3_Aprime": 8,
+      "ker_dim": 2,
+      "n": 2,
+      "note": "X_1[2] + Y_1/X_1[2]",
+      "pred_B3_A": 10,
+      "weight": [
+        2,
+        1
+      ],
+      "words": 50
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 5,
+      "diff": 0,
+      "dim_B3_A": 20,
+      "dim_B3_Aprime": 15,
+      "ker_dim": 5,
+      "n": 2,
+      "note": "s=1 + X_1[2] + Y_1/X_1[2]",
+      "pred_B3_A": 20,
+      "weight": [
+        1,
+        0
+      ],
+      "words": 100
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 4,
+      "diff": 0,
+      "dim_B3_A": 16,
+      "dim_B3_Aprime": 15,
+      "ker_dim": 1,
+      "n": 3,
+      "note": "X_1 (Y_1/X_1 survives)",
+      "pred_B3_A": 16,
+      "weight": [
+        1,
+        1,
+        0
+      ],
+      "words": 48
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 5,
+      "diff": 0,
+      "dim_B3_A": 36,
+      "dim_B3_Aprime": 32,
+      "ker_dim": 4,
+      "n": 3,
+      "note": "s=1 + X_1[2] + X_3 (Y_1/X_1[2] survives)",
+      "pred_B3_A": 36,
+      "weight": [
+        1,
+        1,
+        1
+      ],
+      "words": 180
+    },
+    {
+      "arith": "exact_Q",
+      "deg": 4,
+      "diff": 0,
+      "dim_B3_A": 24,
+      "dim_B3_Aprime": 23,
+      "ker_dim": 1,
+      "n": 4,
+      "note": "X_1 (Y_1/X_1 survives)",
+      "pred_B3_A": 24,
+      "weight": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "words": 72
+    },
+    {
+      "arith": "mod_p_2primes",
+      "deg": 5,
+      "diff": 0,
+      "dim_B3_A": 34,
+      "dim_B3_Aprime": 32,
+      "ker_dim": 2,
+      "n": 4,
+      "note": "s=1 + X_1[2] (Y_1/X_1[2] survives)",
+      "pred_B3_A": 34,
+      "weight": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "words": 170
+    },
+    {
+      "arith": "mod_p_2primes",
+      "deg": 6,
+      "diff": 0,
+      "dim_B3_A": 34,
+      "dim_B3_Aprime": 32,
+      "ker_dim": 2,
+      "n": 4,
+      "note": "s=1 + X_1[3] (Y_1/X_1[3] survives)",
+      "pred_B3_A": 34,
+      "weight": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "words": 330
+    }
+  ],
+  "l4_ce_structure": {
+    "all_l4_multiples_of_generator": true,
+    "basis": [
+      "efg",
+      "feg",
+      "fge",
+      "gef"
+    ],
+    "distinct_nonzero_l4_vectors_checked": 2,
+    "ell_on_l4_generator": 0,
+    "gens_values": [
+      [
+        -2,
+        2,
+        -2,
+        2
+      ],
+      [
+        2,
+        -2,
+        2,
+        -2
+      ]
+    ],
+    "l4_generator": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "paper": "Bond-Jordan (JPAA 2013) Conjecture 1.9 resolution",
+  "schema_version": 1,
+  "theta_yk_evaluations": [
+    {
+      "ell_value": -4,
+      "formula_value": -4,
+      "k": 1,
+      "scale": 2,
+      "theta_P1": [
+        0,
+        -2,
+        0,
+        2
+      ],
+      "theta_P2": [
+        -2,
+        2,
+        2,
+        -2
+      ],
+      "theta_yk": [
+        -2,
+        -2,
+        2,
+        2
+      ]
+    },
+    {
+      "ell_value": -48,
+      "formula_value": -48,
+      "k": 3,
+      "scale": 4,
+      "theta_P1": [
+        0,
+        -12,
+        8,
+        4
+      ],
+      "theta_P2": [
+        -4,
+        4,
+        12,
+        -12
+      ],
+      "theta_yk": [
+        -4,
+        -44,
+        44,
+        4
+      ]
+    },
+    {
+      "ell_value": -240,
+      "formula_value": -240,
+      "k": 5,
+      "scale": 8,
+      "theta_P1": [
+        0,
+        -40,
+        32,
+        8
+      ],
+      "theta_P2": [
+        -8,
+        8,
+        40,
+        -40
+      ],
+      "theta_yk": [
+        -8,
+        -232,
+        232,
+        8
+      ]
+    },
+    {
+      "ell_value": -896,
+      "formula_value": -896,
+      "k": 7,
+      "scale": 16,
+      "theta_P1": [
+        0,
+        -112,
+        96,
+        16
+      ],
+      "theta_P2": [
+        -16,
+        16,
+        112,
+        -112
+      ],
+      "theta_yk": [
+        -16,
+        -880,
+        880,
+        16
+      ]
+    }
+  ],
+  "two_term_functionals": {
+    "y10_n2_in_om_plus_l4": true,
+    "y10_n3_ell_value": -2,
+    "y10_n3_l4_generators_checked": 84,
+    "y10_n3_om_generators_checked": 6,
+    "y10_n3_partial_l_verified": true,
+    "y10_n3_word": "x_1 x_{n+3} x_2 x_3",
+    "z10_n2_ell_value": -4,
+    "z10_n2_l4_generators_checked": 56,
+    "z10_n2_om_generators_checked": 12,
+    "z10_n2_word": "x_1 x_{n+2} x_{n+1} x_2"
+  },
+  "z30_full_A6_check": {
+    "k": 3,
+    "n": 3,
+    "partial2_w3_om_matches_2_phi_a2_dx5_mod_L4_2primes": true,
+    "phi_a2_dx5_in_L4_plus_omega_2primes": true,
+    "phi_a2_dx5_nonzero_mod_L4": true,
+    "sector_words": 180
+  }
+}

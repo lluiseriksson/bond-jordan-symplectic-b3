@@ -1,0 +1,215 @@
+{
+  "all_passed": true,
+  "dimension_checks": [
+    {
+      "deg": 4,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 2,
+      "weight": [
+        2,
+        0
+      ]
+    },
+    {
+      "deg": 4,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 2,
+      "weight": [
+        1,
+        1
+      ]
+    },
+    {
+      "deg": 4,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 2,
+      "weight": [
+        0,
+        0
+      ]
+    },
+    {
+      "deg": 5,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 2,
+      "weight": [
+        3,
+        0
+      ]
+    },
+    {
+      "deg": 5,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 2,
+      "weight": [
+        2,
+        1
+      ]
+    },
+    {
+      "deg": 5,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 2,
+      "weight": [
+        1,
+        0
+      ]
+    },
+    {
+      "deg": 4,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 3,
+      "weight": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "deg": 5,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 3,
+      "weight": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "deg": 4,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 4,
+      "weight": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "deg": 5,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 4,
+      "weight": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "deg": 6,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 4,
+      "weight": [
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "deg": 6,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 4,
+      "weight": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "deg": 6,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 4,
+      "weight": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "deg": 6,
+      "diff_zero": true,
+      "ker_exact": true,
+      "n": 5,
+      "weight": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "precision_dps": 50,
+  "schema_version": 1,
+  "theta_checks": [
+    {
+      "k": 1,
+      "nonzero_interval_verified": true,
+      "ratio_ell_over_scale": -2
+    },
+    {
+      "k": 3,
+      "nonzero_interval_verified": true,
+      "ratio_ell_over_scale": -12
+    },
+    {
+      "k": 5,
+      "nonzero_interval_verified": true,
+      "ratio_ell_over_scale": -30
+    },
+    {
+      "k": 7,
+      "nonzero_interval_verified": true,
+      "ratio_ell_over_scale": -56
+    }
+  ],
+  "two_term_functional_bounds": {
+    "y10_n3_ell_nonzero": true,
+    "z10_n2_ell_nonzero": true
+  },
+  "zk_identity_checks": [
+    {
+      "k": 3,
+      "n": 3,
+      "net_omega_coeff_matches_k_minus_1": true
+    },
+    {
+      "k": 3,
+      "n": 4,
+      "net_omega_coeff_matches_k_minus_1": true
+    },
+    {
+      "k": 3,
+      "n": 5,
+      "net_omega_coeff_matches_k_minus_1": true
+    },
+    {
+      "k": 3,
+      "n": 6,
+      "net_omega_coeff_matches_k_minus_1": true
+    },
+    {
+      "k": 5,
+      "n": 6,
+      "net_omega_coeff_matches_k_minus_1": true
+    }
+  ]
+}
