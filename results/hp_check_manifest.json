@@ -202,6 +202,11 @@
       "net_omega_coeff_matches_k_minus_1": true
     },
     {
+      "k": 5,
+      "n": 5,
+      "net_omega_coeff_matches_k_minus_1": true
+    },
+    {
       "k": 3,
       "n": 6,
       "net_omega_coeff_matches_k_minus_1": true
@@ -209,6 +214,11 @@
     {
       "k": 5,
       "n": 6,
+      "net_omega_coeff_matches_k_minus_1": true
+    },
+    {
+      "k": 7,
+      "n": 8,
       "net_omega_coeff_matches_k_minus_1": true
     }
   ]

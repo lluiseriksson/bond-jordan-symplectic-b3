@@ -25,6 +25,7 @@
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
 \newcommand{\spn}{\mathfrak{sp}_{2n}}
 \newcommand{\gln}{\mathfrak{gl}_{2n}}
 \newcommand{\F}{\mathcal{F}}
@@ -36,7 +37,7 @@
 \newcommand{\hy}{\mathbf{y}}
 \newcommand{\hz}{\mathbf{z}}
 
-\title{Resolution of Bond and Jordan's Conjecture on the Third Lower Central Series Quotient of the Symplectic Quotient of a Free Algebra}
+\title{Nonvanishing of the Distinguished $Y$-Vectors, Endpoint Structure, and Comparison with Bond and Jordan's Conjecture on $B_3(A'_{2n})$}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -44,155 +45,206 @@
 \maketitle
 
 \begin{abstract}
-Let $A_{2n} = \CC\langle x_1,\dots,x_{2n}\rangle$ be the free associative algebra on $2n$ generators ($n \ge 2$), let $\omega = \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}]$, and let $A'_{2n} = A_{2n}/\langle\omega\rangle$ be its symplectic quotient. In 2013, Bond and Jordan (J. Pure Appl. Algebra 217, 689-699, arXiv:1111.2316) conjectured (Conjecture~1.9) that the $H_{2n}$-module composition factors of $B_3(A'_{2n}) = L_3(A'_{2n})/L_4(A'_{2n})$ are $\F_{(2,1^k)}$, $\F_{(1^k)}/T_k$, and $Z_k/X_k$ for all odd $1 \le k \le n-1$, and remarked that this description was a theorem for $2n=4,6$.
+Let $A_{2n} = \CC\langle x_1,\dots,x_{2n}\rangle$ be the free associative algebra on $2n$ generators ($n \ge 2$), let $\omega = \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}]$, and let $A'_{2n} = A_{2n}/\langle\omega\rangle$ be its symplectic quotient. In 2013, Bond and Jordan (J.\ Pure Appl.\ Algebra 217, 689-699, arXiv:1111.2316) conjectured (Conjecture~1.9) that the $H_{2n}$-module composition factors of $B_3(A'_{2n}) = L_3(A'_{2n})/L_4(A'_{2n})$ are $\F_{(2,1^k)}$, $U_k := \F_{(1^k)}/T_k$, and $Z_k/X_k$ for all odd $1 \le k \le n-1$, remarked that this description was a theorem for $2n = 4, 6$, and asserted in their proof outline that ``$\by_{k,s}$, and thus $\bx_{k,s}$, is divisible by $\omega$ for all $s \ge 0$.''
 
-We disprove Conjecture~1.9 for every $n \ge 3$ (and refute the remark for $2n=6$) via two independent all-dimension mechanisms, while confirming that Conjecture~1.9 holds for $2n=4$. First, for all $n \ge 3$ and all odd $1 \le k \le n-2$, the distinguished cyclic vector $\by_{k,0}$ is nonzero in $B_3(A'_{2n})$, so the irreducible factor $Y_k/X_k$ (omitted by Bond and Jordan) appears in $B_3(A'_{2n})$ with multiplicity $1$. We certify this analytically for all odd $k \ge 1$ using a universal algebra homomorphism $\Theta_k : A'_{2n} \to C \otimes \Lambda(z_0,\dots,z_{k+1})$ with $C = \CC\langle e,f,g\rangle/\langle[f,g]\rangle$, and independently at $(n,k)=(3,1)$ by a two-term palindromic functional $\ell_y(\by_{1,0}) = -2$. Second, for all $n \ge 4$ and all odd $3 \le k \le n-1$, the distinguished cyclic vector $\bz_{k,0}$ lies in $\operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$ via a Fedosov commutator and associative Jacobi identity, so the conjectured factor $Z_k/X_k$ vanishes in $B_3(A'_{2n})$. Combining these results with exact submodule-lattice elimination in $\F_{(1^k)}$, nonvanishing of $\F_{(2,1^k)}$ and $Z_1/X_1$ (certified by $\ell_z(\bz_{1,0}) = -4$), vanishing of $X_k$, vanishing of $Y_{n-1}/X_{n-1}$ for even $n \ge 2$, and vanishing of $\F_{(1^n)}/X_n$ for odd $n \ge 3$, we determine every composition factor of $B_3(A'_{2n})$ with exact multiplicity $1$ for all $n = 2$, $n = 3$, and odd $n \ge 5$, and all factors except the single boundary candidate $\F_{(1^{n-1})}/T_{n-1}$ (which is either present with multiplicity $1$ or absent) for even $n \ge 4$.
+We establish four unconditional results and one explicitly conditional composition-factor comparison:
+\begin{enumerate}
+  \item \textbf{Universal nonvanishing of $Y^{(k)}$ (refuting Bond-Jordan's divisibility claim for all $n \ge 3$).} For every $n \ge 3$ and every odd $1 \le k \le n-2$, the explicit associative representative $Y^{(k)} = (k+1)P_1 + P_2$ of the distinguished $Y_k$-generator is nonzero in $B_3(A'_{2n})$. We prove this for all odd $k \ge 1$ via a universal algebra homomorphism $\Theta_k : A'_{2n} \to C \otimes \Lambda(z_0,\dots,z_{k+1})$ with $C = \CC\langle e,f,g\rangle/\langle[f,g]\rangle$, obtaining $\ell(\Theta_k(Y^{(k)})) = -k(k+1)\,2^{(k+1)/2} \neq 0$, and independently at $(n,k)=(3,1)$ via a two-term palindromic functional $\ell_y(Y^{(1)}) = -2$. Together with exact $\QQ$ dimensions $\dim B_3(A_6) = 16$ and $\dim B_3(A'_6) = 15$ in weight $(1,1,0)$ and associative degree $4$ (so $\ker = 1 = \dim X_1[1]$), this refutes Bond and Jordan's remark for $2n = 6$.
+  \item \textbf{Nonvanishing of hook and $Z_1$ representatives.} For all $n \ge 2$, the hook generators $v_{k,0}$ (odd $1 \le k \le n-1$) remain nonzero in $B_3(A'_{2n})$ by the retraction $A'_{2n} \to A_n$, and the associative representative of $\bz_{1,0}$ remains nonzero in $B_3(A'_{2n})$ by retraction to $A'_4$ and a two-term palindromic functional giving $\ell_z(\bz_{1,0}^{\mathrm{lift}}) = -4$.
+  \item \textbf{Exact vanishing identities and sign corrections.} For all odd $1 \le k \le n$, the image of $X_k$ vanishes in $B_3(A'_{2n})$ via $[\widehat{q}_k,\omega] = k\,\bx_{k,0}$. For all odd $3 \le k \le n$, we correct the primitive-form sign of $\hz_k = \omega \wedge q_{k-1}^+ + (n-k+2)\,y \wedge a_{k-1}$ and establish the exact decomposition $(k-1)\hz_k = (2n-k+3)(\omega \wedge q_{k-1}^+) + 2(n-k+2)\,d\eta_k$ together with the Feigin-Shoikhet-Jacobi identity $[w_k,\omega] = \phi_0(1 \otimes d\eta_k) \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. For all even $n \ge 2$, the homogeneous Euler-primitive sum $\sum_{j=1}^n [\tilde{p}_{j,n}, x_j\omega]$ lies in $L_3(A_{2n}) \cap \langle\omega\rangle$ because $a_n \wedge \omega = 0$.
+  \item \textbf{Correction of the endpoint lattice for $\F_{(1^n)}$.} Contrary to Theorem~2.6 of \cite{BJ13}, the primitive-form module $\F_{(1^n)}$ does \emph{not} have length $2$: the submodule $K = \ker(dd_-)$ satisfies $0 \subsetneq X_n \subsetneq K \subsetneq \F_{(1^n)}$.
+\end{enumerate}
+Finally, we record the exact comparison with Bond-Jordan Conjecture~1.9 at the level of abstract $H_{2n}$-module composition factors, explicitly noting that $Y_{k-2}/X_{k-2} \cong X_{k-1} \cong Z_k/X_k$ for every odd $3 \le k \le n-1$. Conditional on the vanishing of all higher-$s$ source summands (including $\F_{(1^n)}$ for odd $n \ge 3$) and the source identifications of $\by_{n-1,0}$ and $\bz_{k,0}$, the abstract composition-factor multiset has \emph{one additional} $X_{n-1}$ for every odd $n \ge 3$ (disproving Conjecture~1.9), agrees with Conjecture~1.9 at even $n \ge 4$ if $U_{n-1}$ survives, and lacks $U_{n-1}$ if $U_{n-1}$ vanishes.
 
-Our analytical proofs are supplemented by a deterministic zero-float Python suite (exact $\ZZ$/$\QQ$ verification of the algebraic certificates and smaller sectors, and exact two-prime modular ranks for the three largest degree-$6$ sectors), a 50-digit \texttt{mpmath.iv} cross-check, a \texttt{pytest} suite, and a Pure-\texttt{Init} Lean~4.36.0 formalization of core structural lemmas (axioms within $\{\mathtt{propext}, \mathtt{Quot.sound}\}$). We explicitly separate analytical proofs, script certificates, and Lean formalization scopes throughout and in Table~\ref{tab:audit-layers}.
+Table~\ref{tab:audit-layers} separates analytical proofs, exact $\ZZ$/$\QQ$ script checks (9 dimension sectors), two-prime modular checks (5 larger sectors: 1 of degree $5$ and 4 of degree $6$, with the caveat $\operatorname{rank}_{\FF_p} \le \operatorname{rank}_{\QQ}$), 50-digit \texttt{mpmath.iv} checks, and 21 subsidiary algebraic identities formalized in Pure-\texttt{Init} Lean~4.36.0.
 \end{abstract}
 
-\section{Introduction and Main Results}
+\section{Introduction and Summary of Results}
 
-Let $A_m = \CC\langle x_1,\dots,x_m\rangle$ be the free associative algebra on $m$ generators over $\CC$ (every algebraic statement below holds over any field of characteristic $0$). Its lower central series is the descending filtration by Lie ideals $L_1(A_m) = A_m$ and $L_r(A_m) = [A_m, L_{r-1}(A_m)]$. Let $M_r(A_m) = A_m L_r(A_m) A_m$ be the two-sided associative ideal generated by $L_r(A_m)$, and define the associated graded Lie quotients $B_r(A) = L_r(A)/L_{r+1}(A)$.
+Let $A_m = \CC\langle x_1,\dots,x_m\rangle$ be the free associative algebra on $m$ generators over $\CC$ (every algebraic statement below holds over any field of characteristic $0$). Its lower central series is the descending filtration by Lie ideals $L_1(A_m) = A_m$ and $L_r(A_m) = [A_m, L_{r-1}(A_m)]$. Let $M_r(A_m) = A_m L_r(A_m) A_m$ be the two-sided associative ideal generated by $L_r(A_m)$, and set $B_r(A) = L_r(A)/L_{r+1}(A)$.
 
-For $m = 2n$ ($n \ge 2$), consider the symplectic element
+For $m = 2n$ ($n \ge 2$), let
 \[
-  \omega := \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}] \in L_2(A_{2n}),
+  \omega := \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}] \in L_2(A_{2n}), \qquad
+  A'_{2n} := A_{2n}/\langle\omega\rangle,
 \]
-and the symplectic quotient $A'_{2n} := A_{2n}/\langle\omega\rangle$, where $\langle\omega\rangle$ is the two-sided ideal generated by $\omega$. Building on the Feigin-Shoikhet isomorphism $A_{2n}/M_3(A_{2n}) \cong (\Omega^{\mathrm{even}}(\CC^{2n}), \ast)$ with Fedosov product $a \ast b = ab + da \wedge db$ \cite{FS} and the $W_{2n}$-module description of $B_3(A_{2n})$ by Arbesfeld and Jordan \cite{AJ}, Bond and Jordan \cite{BJ13} constructed an action of the Lie algebra $H_{2n}$ of Hamiltonian vector fields on $\CC^{2n}$ on each $B_r(A'_{2n})$, determined $A'_{2n}/M_3(A'_{2n})$, $\bar{B}_1(A'_{2n})$, and $B_2(A'_{2n})$, and stated the following conjecture (their Conjecture~1.9, labeled \texttt{B3thm} in \cite{BJ13}).
+where $\langle\omega\rangle$ is the two-sided associative ideal generated by $\omega$. Building on the Feigin-Shoikhet isomorphism $A_{2n}/M_3(A_{2n}) \cong (\Omega^{\mathrm{even}}(\CC^{2n}), \ast)$ with Fedosov product $a \ast b = ab + da \wedge db$ \cite{FS} and the $W_{2n}$-module decomposition of $B_3(A_{2n})$ by Arbesfeld and Jordan \cite{AJ}, Bond and Jordan \cite{BJ13} constructed an action of the Hamiltonian Lie algebra $H_{2n}$ on each $B_r(A'_{2n})$, determined $A'_{2n}/M_3(A'_{2n})$, $\bar{B}_1(A'_{2n})$, and $B_2(A'_{2n})$, and stated the following conjecture (Conjecture~1.9, labeled \texttt{B3thm} in \cite{BJ13}).
 
 \medskip
 \noindent\textbf{Bond-Jordan Conjecture 1.9 (\cite{BJ13}).}
 \emph{For every $n \ge 2$, the $H_{2n}$-module composition factors of $B_3(A'_{2n})$ are
 \[
-  \F_{(2,1^k)}, \quad \F_{(1^k)}/T_k, \quad Z_k/X_k \qquad \text{for $k$ odd, } 1 \le k \le n-1.
+  \F_{(2,1^k)}, \quad U_k := \F_{(1^k)}/T_k, \quad Z_k/X_k \qquad \text{for $k$ odd, } 1 \le k \le n-1.
 \]}
-In a remark immediately following Conjecture~1.9, Bond and Jordan wrote that for $2n = 4, 6$ the conjecture is a theorem based on Magma computations.
+In the remark following Conjecture~1.9, Bond and Jordan wrote that for $2n = 4, 6$ the conjecture is a theorem based on Magma computations. In Section~5 of \cite{BJ13}, they also asserted that ``$\by_{k,s}$, and thus $\bx_{k,s}$, is divisible by $\omega$ for all $s \ge 0$,'' and used Theorem~2.6 of \cite{BJ13} claiming that $\F_{(1^n)}$ has length~$2$.
 
-\subsection{Main Theorem}
+\subsection{Main Results}
 
-We refute Conjecture~1.9 for every $n \ge 3$ (and refute the remark for $2n = 6$), confirm Conjecture~1.9 for $n = 2$ ($2n = 4$), and determine the exact composition factors of $B_3(A'_{2n})$ across all $n \ge 2$ up to a single boundary candidate at even $n \ge 4$.
+Throughout this paper, we distinguish three gradings: \emph{total associative degree} (word length in $A_{2n}$), \emph{polynomial coefficient degree} (degree in $x_i$ for a form $f(x)\,dx_I$), and \emph{exterior form degree} (length $|I|$ of $dx_I$).
 
 \begin{theorem}\label{thm:main}
-Let $n \ge 2$, let $A_{2n} = \CC\langle x_1,\dots,x_{2n}\rangle$, $\omega = \frac{1}{2}\sum_{i=1}^n [x_i,x_{i+n}]$, and $A'_{2n} = A_{2n}/\langle\omega\rangle$. Assuming the Feigin-Shoikhet isomorphism \cite{FS}, the Arbesfeld-Jordan decomposition of $B_3(A_{2n})$ \cite{AJ}, and the $H_{2n}$-module theory of $\F_{(1^k)}$ \cite{R75,BJ13}, the following hold for the $H_{2n}$-module $B_3(A'_{2n}) = L_3(A'_{2n})/L_4(A'_{2n})$:
+Let $n \ge 2$, $A_{2n} = \CC\langle x_1,\dots,x_{2n}\rangle$, $\omega = \frac{1}{2}\sum_{i=1}^n [x_i,x_{i+n}]$, and $A'_{2n} = A_{2n}/\langle\omega\rangle$. Assuming the Feigin-Shoikhet isomorphism \cite{FS} and the Arbesfeld-Jordan decomposition $B_3(A_{2n}) \cong \bigoplus_{i=1}^n \G_{\underline{(2,1^{2i-1})}}$ \cite{AJ}:
 \begin{enumerate}
-  \item \textbf{Failure by omitted factors ($Y_k/X_k$).} For every $n \ge 3$ and every odd $1 \le k \le n-2$, the distinguished cyclic vector $\by_{k,0}$ is nonzero in $B_3(A'_{2n})$, and the irreducible $H_{2n}$-module $Y_k/X_k$ occurs as a composition factor of $B_3(A'_{2n})$ with exact multiplicity $1$. In particular, $Y_1/X_1$ occurs in $B_3(A'_6)$, refuting both Conjecture~1.9 and the accompanying remark for $2n = 6$.
-  \item \textbf{Failure by spurious factors ($Z_k/X_k$).} For every $n \ge 4$ and every odd $3 \le k \le n-1$, the distinguished cyclic vector $\bz_{k,0}$ lies in $\operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$, so $Z_k/X_k$ does \emph{not} occur as a composition factor of $B_3(A'_{2n})$. Moreover, when $n \ge 3$ is odd, $\F_{(1^n)}/X_n$ does not occur in $B_3(A'_{2n})$.
-  \item \textbf{Complete classification for $n = 2, 3$ and odd $n \ge 5$.} Every composition factor below occurs with exact multiplicity $1$ (and no others occur):
-  \begin{itemize}
-    \item $n = 2$: $\F_{(2,1)},\; \F_{(1)}/T_1,\; Z_1/X_1$ (Conjecture~1.9 holds for $2n=4$);
-    \item $n = 3$: $\F_{(2,1)},\; \F_{(1)}/T_1,\; Z_1/X_1,\; Y_1/X_1$;
-    \item $n \ge 5$ odd: $\F_{(2,1^k)},\; \F_{(1^k)}/T_k,\; Y_k/X_k$ for odd $1 \le k \le n-2$, together with $Z_1/X_1$.
-  \end{itemize}
-  \item \textbf{Classification for even $n \ge 4$ (with one open boundary factor).} For even $n \ge 4$, the composition factors of $B_3(A'_{2n})$ consist of
-  \[
-    \{\F_{(2,1^k)} : k \text{ odd},\; 1 \le k \le n-1\}
-    \;\cup\;
-    \{\F_{(1^k)}/T_k,\; Y_k/X_k : k \text{ odd},\; 1 \le k \le n-3\}
-    \;\cup\;
-    \{Z_1/X_1\},
-  \]
-  each with exact multiplicity $1$, together with either $\F_{(1^{n-1})}/T_{n-1}$ (multiplicity $1$) or $0$. Whether $\F_{(1^{n-1})}/T_{n-1}$ survives for even $n \ge 4$ is left open.
+  \item \textbf{Universal nonvanishing of $Y^{(k)}$ (all $n \ge 3$, odd $1 \le k \le n-2$).} The explicit associative lift $Y^{(k)} = (k+1)P_1 + P_2$ defined in Section~\ref{sec:yk-nonzero} satisfies $\Theta_k(Y^{(k)}) \notin L_4(C \otimes \Lambda(z_0,\dots,z_{k+1}))$ and hence is nonzero in $B_3(A'_{2n})$. Its translation derivatives satisfy $\partial_\ell Y^{(k)} = s(k+2) J_k(p_{\ell,k+1})$ ($1 \le \ell \le k+1$) and $0$ ($\ell \ge k+2$), where $s = 2^{(k+1)/2}$. In particular, Bond and Jordan's assertion that $\by_{k,0}$ is divisible by $\omega$ fails for every $n \ge 3$ and every odd $1 \le k \le n-2$. At $(n,k)=(3,1)$, exact $\QQ$ computation in weight $(1,1,0)$ and total associative degree $4$ yields $\dim B_3(A_6) = 16$ and $\dim B_3(A'_6) = 15$ (with $\ker = 1 = \dim X_1[1]$), refuting the remark for $2n = 6$.
+  \item \textbf{Nonvanishing of hook and $Z_1$ representatives (all $n \ge 2$).} The hook vector $v_{k,0}$ is nonzero in $B_3(A'_{2n})$ for every odd $1 \le k \le n-1$ (Proposition~\ref{prop:v-nonzero}), and the associative lift $\bz_{1,0}^{\mathrm{lift}}$ is nonzero in $B_3(A'_{2n})$ for every $n \ge 2$ with $\ell_z(\bz_{1,0}^{\mathrm{lift}}) = -4$ (Theorem~\ref{thm:z1-nonzero}).
+  \item \textbf{Exact vanishing identities (all $n \ge 2$).} For every odd $1 \le k \le n$, the image of $X_k$ vanishes in $B_3(A'_{2n})$ via $[\widehat{q}_k,\omega] = k\,\bx_{k,0}$ (Proposition~\ref{prop:xk-zero}). For every odd $3 \le k \le n$, the true primitive generator $\hz_k = \omega \wedge q_{k-1}^+ + (n-k+2)\,y \wedge a_{k-1}$ satisfies $(k-1)\hz_k = (2n-k+3)(\omega \wedge q_{k-1}^+) + 2(n-k+2)\,d\eta_k$ where $\eta_k = q_{k-1}^+ \wedge y_{\mathrm{BJ}} \in \Omega^{k-1}(\CC^{2n})$ is even, and $[w_k,\omega] = \phi_0(1 \otimes d\eta_k) \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$ (Theorem~\ref{thm:zk-zero}). For every even $n \ge 2$, the canonical Euler-primitive sum $\sum_{j=1}^n [\tilde{p}_{j,n}, x_j\omega]$ lies in $L_3(A_{2n}) \cap \langle\omega\rangle$ (Proposition~\ref{prop:ynm1-zero}).
+  \item \textbf{Refutation of the endpoint length-$2$ assertion for $\F_{(1^n)}$.} For every $n \ge 2$, the subspace $K := \ker(dd_-) \subseteq \F_{(1^n)}$ is a proper intermediate $H_{2n}$-submodule satisfying $0 \subsetneq X_n \subsetneq K \subsetneq \F_{(1^n)}$ (Proposition~\ref{prop:fn-length}).
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}
-Parts~(1) and~(2) assume the upper bound on the Jordan-H\"older series induced by $\bigoplus_{i=1}^n \operatorname{Res}^{W_{2n}}_{H_{2n}} \G_{\underline{(2,1^{2i-1})}} \twoheadrightarrow B_3(A'_{2n})$ (Section~\ref{sec:upper-bound}), and the exact submodule lattice of $\F_{(1^k)}$ for $1 \le k \le n-1$ (Bond-Jordan Theorem~2.5 \cite{BJ13}). Notice a subtle coincidence in abstract $H_{2n}$-module structure: for every odd $k \ge 3$, $Z_k/X_k \cong X_{k-1} \cong Y_{k-2}/X_{k-2}$. Hence naive dimension counting in low degrees can confuse an omitted $Y_{k-2}/X_{k-2}$ with a spurious $Z_k/X_k$; explicit cyclic-vector certificates are essential.
+\begin{remark}[Distinction between source-submodule images and abstract composition factors]
+For every $1 \le k \le n-1$, the symplectic de Rham operators induce $H_{2n}$-module isomorphisms $Y_k/X_k \cong X_{k+1}$ and $Z_k/X_k \cong X_{k-1}$ (with $X_0 = \CC$). In particular, for every odd $3 \le k \le n-1$,
+\[
+  Y_{k-2}/X_{k-2} \cong X_{k-1} \cong Z_k/X_k
+\]
+as abstract $H_{2n}$-modules. Thus, showing that the image of a source submodule $Z_k \subset \F_{(1^k)}$ vanishes in $B_3(A'_{2n})$ does \emph{not} exclude the isomorphism class $X_{k-1}$ from the composition factors of $B_3(A'_{2n})$ when $Y_{k-2}/X_{k-2}$ survives. Table~\ref{tab:compare} summarizes the exact resulting comparison with Bond-Jordan Conjecture~1.9.
 \end{remark}
-
-\subsection{Honest Summary of Verification Layers}
-
-To avoid any ambiguity between analytical proofs, computational certificates, and machine-checked formal proofs, Table~\ref{tab:audit-layers} separates the exact scope of each layer.
 
 \begin{table}[ht]
 \centering
-\caption{Separation of verification layers for the results of this paper.}
-\label{tab:audit-layers}
+\caption{Comparison of abstract $H_{2n}$-module composition factors with Bond-Jordan Conjecture~1.9 ($U_k := \F_{(1^k)}/T_k$). All rows for $n \ge 4$ are conditional on vanishing of higher-$s$ source summands (including $\F_{(1^n)}$ for odd $n \ge 3$) and source identifications of $\by_{n-1,0}$ and $\bz_{k,0}$; the $n = 3$ discrepancy is confirmed unconditionally by exact $\QQ$ computation at degree $4$.}
+\label{tab:compare}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Result / Component & Verification Method & Exact Scope / Caveat \\
+Regime & Source-level shift vs.\ \cite{BJ13} & Difference in abstract multiset vs.\ Conjecture~1.9 \\
 \midrule
-$X_k = 0$ (odd $1 \le k \le n$) & Analytical + Lean & General assoc.\ Jacobi identity in Lean \\
-$Y_{n-1}/X_{n-1} = 0$ (even $n \ge 2$) & Analytical + Python & Fedosov sum verified for $n=2,4,6$ \\
-$Z_k/X_k = 0$ (odd $3 \le k \le n$) & Analytical + Python + Lean & Coeff.\ identity in Lean; $A'_6$ check (2 primes) \\
-$\F_{(2,1^k)} \neq 0$ (odd $1 \le k \le n-1$) & Analytical & Retraction $A'_{2n} \to A_n$ + \cite[Prop.~5.11]{AJ} \\
-$Z_1/X_1 \neq 0$ ($n \ge 2$) & Analytical + Python + Lean & $\ell_z(\bz_{1,0})=-4$; rev.\ \& non-adj.\ in Lean \\
-$Y_1/X_1 \neq 0$ ($n=3, k=1$) & Analytical + Python + Lean & $\ell_y(\by_{1,0})=-2$; rev.\ \& non-adj.\ in Lean \\
-$Y_k/X_k \neq 0$ (odd $1 \le k \le n-2$) & Analytical + Python + Lean & $\Theta_k$ proof all odd $k$; $k=1,3,5,7$ in Python \\
-$\F_{(1^k)}$ lattice elimination & Analytical + Lean & All 4 regimes formalized in Pure-\texttt{Init} Lean \\
-$\mathrm{Sp}_{2n}$ branching table & Analytical + Python & Checked exactly over $\ZZ$ for $n \in \{2,3,4,5\}$ \\
-Dimension table (9 smaller) & Exact $\QQ$ (\texttt{Fraction}) & Sparse RREF over $\QQ$, $\mathrm{DIFF}=0$ \\
-Dimension table (5 larger, deg 5-6) & Exact mod $p_1, p_2$ & Two primes $10^9+7, 10^9+9$, $\mathrm{DIFF}=0$ \\
-Interval cross-check & \texttt{mpmath.iv} (50 dps) & Ratios, bounds, and differences verified \\
-Boundary case even $n \ge 4$, $k=n-1$ & Open & Stated honestly as $\F_{(1^{n-1})}/T_{n-1}$ or $0$ \\
+$n = 2$ & None & None ($\F_{(2,1)},\, U_1,\, X_0$) \\
+$n = 3$ & $Y_1/X_1$ survives & One additional $X_2$ (refutes $2n=6$ remark) \\
+Odd $n \ge 5$ & $Y_k/X_k$ ($k \le n-2$) survive; $Z_k$ ($k \ge 3$) killed & One additional $X_{n-1}$ (disproves Conj.~1.9) \\
+Even $n \ge 4$, $U_{n-1}$ survives & $Y_k/X_k$ ($k \le n-3$) survive; $Z_k$ ($k \ge 3$) killed & None (all paired $Y_{k-2}/X_{k-2} \cong Z_k/X_k$ cancel) \\
+Even $n \ge 4$, $U_{n-1}$ vanishes & Same as above, plus $U_{n-1}$ killed & One missing $U_{n-1}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Preliminaries, Branching, and Sign Conventions}\label{sec:prelims}
+\subsection{Verification Layers and Scope}
 
-We follow the notation of \cite{BJ13}, using $1$-based indices $x_1,\dots,x_{2n}$ in formulas (and noting $0$-based indices when referencing code or Lean). For $m \ge 1$, define in $\Omega^\bullet(\CC^{2n})$:
+Table~\ref{tab:audit-layers} records the exact scope of each verification component. No claim in this paper relies on floating-point arithmetic, and every Lean theorem is strictly identified as formalizing a subsidiary algebraic, combinatorial, or lattice identity rather than the full representation theory of $H_{2n}$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact separation of analytical proofs, computational certificates, and subsidiary Lean identities.}
+\label{tab:audit-layers}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result / Component & Method & Exact Scope / Caveat \\
+\midrule
+Image of $X_k$ vanishes (odd $1 \le k \le n$) & Analytical + Lean & Subsidiary: assoc.\ Jacobi identity in Lean \\
+$\sum [\tilde{p}_{j,n}, x_j\omega] \in L_3 \cap \langle\omega\rangle$ (even $n$) & Analytical + Python & Euler primitive sum checked for $n=2,4,6$; \\
+ & & cyclic-vector ID relies on \cite[Thm.~5.2]{BJ13} \\
+Primitive $\hz_k$, $[w_k,\omega]$ & Analytical + Python + Lean & Subsidiary: coeff.\ identity in Lean; \\
+ & & $A'_6$ scaling check (2 primes); see caveat in Thm.~\ref{thm:zk-zero} \\
+$\F_{(1^n)}$ has length $\ge 3$ ($n \ge 2$) & Analytical + Python & $n=3, k=3$ dims checked for $d=0,1,2$ \\
+$v_{k,0} \neq 0$ (odd $1 \le k \le n-1$) & Analytical & Retraction $A'_{2n} \to A_n$ + \cite[Prop.~5.11]{AJ} \\
+$\bz_{1,0}^{\mathrm{lift}} \neq 0$ ($n \ge 2$) & Analytical + Python + Lean & $\ell_z=-4$; $\partial_\ell = \mp 6[x_{\ell \pm n},\omega]$; \\
+ & & subsidiary: rev.\ and non-adj.\ in Lean \\
+$Y^{(1)} \neq 0$ ($n=3, k=1$) & Analytical + Python + Lean & $\ell_y=-2$; exact $\QQ$ $\dim B_3(A_6)=16, B_3(A'_6)=15$; \\
+ & & subsidiary: rev.\ and non-adj.\ in Lean \\
+$Y^{(k)} \neq 0$ (odd $1 \le k \le n-2$) & Analytical + Python + Lean & $\Theta_k$ proof all odd $k$; $k=1,3,5,7$ in Python; \\
+ & & subsidiary: $C[1,1,1]$ / $\Theta_k$ algebra in Lean \\
+$\F_{(1^k)}$ lattice logic (conditional) & Analytical + Lean & Subsidiary: 4-regime finite lattice lemma in Lean \\
+$\mathrm{Sp}_{2n}$ branching table & Analytical + Python & Exact $\ZZ$ character check for $n \in \{2,3,4,5\}$ \\
+Dimension table (9 smaller rows) & Exact $\QQ$ (\texttt{Fraction}) & Sparse RREF over $\QQ$, $\mathrm{DIFF}=0$ \\
+Dimension table (5 larger: 1 deg 5, 4 deg 6) & Exact mod $p_1, p_2$ & Two primes $10^9+7, 10^9+9$; $\mathrm{rk}_{\FF_p} \le \mathrm{rk}_{\QQ}$ \\
+Interval cross-check & \texttt{mpmath.iv} (50 dps) & Ratios, bounds, and differences verified \\
+Higher-$s$ vanishing & External assumption & Adopted from \cite[Sec.~5]{BJ13} for Table~\ref{tab:compare} \\
+Boundary $U_{n-1}$ (even $n \ge 4$) & Open & Stated as $U_{n-1}$ or $0$ in Table~\ref{tab:compare} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries, Branching, and Sign Audit}\label{sec:prelims}
+
+We use $1$-based indices $x_1,\dots,x_{2n}$ in formulas (noting $0$-based indices when referencing code). For $1 \le m \le 2n$, define in $\Omega^\bullet(\CC^{2n})$:
 \[
   a_m := dx_1 \wedge \cdots \wedge dx_m, \qquad
-  p_{j,m} := (-1)^j\, dx_1 \wedge \cdots \wedge \widehat{dx_j} \wedge \cdots \wedge dx_m, \qquad
+  p_{j,m} := (-1)^j\, dx_1 \wedge \cdots \wedge \widehat{dx_j} \wedge \cdots \wedge dx_m \;\;(1 \le j \le m), \qquad
   q_m := \sum_{j=1}^m x_j p_{j,m}.
 \]
-Let $y_{\mathrm{BJ}} := \frac{1}{2}\sum_{i=1}^n (x_i dx_{i+n} - x_{i+n} dx_i)$ be the Liouville form with $dy_{\mathrm{BJ}} = \omega = \sum_{i=1}^n dx_i \wedge dx_{i+n}$, and write $y := 2 y_{\mathrm{BJ}} = \sum_{i=1}^n (x_i dx_{i+n} - x_{i+n} dx_i)$ so that $dy = 2\omega$.
+Let $y_{\mathrm{BJ}} := \frac{1}{2}\sum_{i=1}^n (x_i dx_{i+n} - x_{i+n} dx_i)$ be the Liouville form with $dy_{\mathrm{BJ}} = \omega = \sum_{i=1}^n dx_i \wedge dx_{i+n}$, and set $y := 2y_{\mathrm{BJ}}$ so that $dy = 2\omega$.
 
-\begin{remark}[Minor sign discrepancy in \cite{BJ13}]\label{rem:sign-audit}
-With $p_{j,m} = (-1)^j dx_1 \wedge \cdots \wedge \widehat{dx_j} \wedge \cdots \wedge dx_m$ (Bond-Jordan \cite[Sec.~5]{BJ13}), moving $dx_j$ past $j-1$ one-forms gives
+\begin{remark}[Sign audit for $dq_m$]\label{rem:sign-audit}
+With $p_{j,m} = (-1)^j dx_1 \wedge \cdots \wedge \widehat{dx_j} \wedge \cdots \wedge dx_m$ \cite[Sec.~5]{BJ13}, moving $dx_j$ past $j-1$ one-forms gives
 \[
   dq_m = \sum_{j=1}^m (-1)^j dx_j \wedge dx_1 \wedge \cdots \wedge \widehat{dx_j} \wedge \cdots \wedge dx_m
        = \sum_{j=1}^m (-1)^{2j-1} a_m = -m a_m,
 \]
-rather than $+m a_m$ as printed in \cite[Prop., Sec.~5]{BJ13}. Setting $q_m^+ := -q_m$ restores $dq_m^+ = +m a_m$ and $\partial_\ell q_m^+ = -p_{\ell,m}$ ($1 \le \ell \le m$). This sign propagates into the relative signs of $\by_{k,0}$ and $\bz_{k,0}$ below; we verify both explicitly.
+rather than $+m a_m$ as printed in \cite[Prop., Sec.~5]{BJ13}. Setting $q_m^+ := -q_m$ restores $dq_m^+ = +m a_m$ and $\partial_\ell q_m^+ = -p_{\ell,m}$ ($1 \le \ell \le m$).
 \end{remark}
 
-\subsection{Hamiltonian Action, Tensor Field Modules, and \texorpdfstring{$\F_{(1^k)}$}{F\_(1\^{}k)} Lattice}
+\subsection{Hamiltonian Action, Tensor Field Modules, and Primitive Forms}
 
-The Lie algebra $H_{2n} = \{D \in W_{2n} : D\omega = 0\}$ is graded with $H_{2n}^{-1} = \mathrm{span}\{\partial_1,\dots,\partial_{2n}\}$ and $H_{2n}^0 \cong \spn$. The co-induced tensor field modules $\F_\lambda = \operatorname{CoInd}_{\spn}^{H_{2n}} \lambda \cong \CC[x_1,\dots,x_{2n}] \otimes \lambda$ are irreducible whenever $\lambda \neq (1^k)$ \cite{R75}. For $0 \le k \le n$, $\F_{(1^k)}$ is realized inside $\Omega^k(\CC^{2n})$ as $\ker(\iota_\pi)$, the space of primitive $k$-forms (singular vectors of weight $n-k$ for the symplectic Hodge $\mathfrak{sl}_2$-action).
-
-The exterior derivative $d : \F_{(1^k)} \to \Omega^{k+1}(\CC^{2n}) = \F_{(1^{k+1})} \oplus \omega \wedge \F_{(1^{k-1})}$ splits as $d = d_+ + d_-$, defining for $1 \le k \le n-1$ the $H_{2n}$-submodules
+The Lie algebra $H_{2n} = \{D \in W_{2n} : D\omega = 0\}$ is graded by $H_{2n}^d = \mathrm{span}\{D_u : \deg u = d+2\}$ ($d \ge -1$), with $H_{2n}^{-1} = \mathrm{span}\{\partial_1,\dots,\partial_{2n}\}$ and $H_{2n}^0 \cong \spn$. Set $H_{2n}^{\ge 0} = \bigoplus_{d \ge 0} H_{2n}^d$ and $H_{2n}^{>0} = \bigoplus_{d \ge 1} H_{2n}^d$. For an irreducible $\spn$-module $\lambda$, pull $\lambda$ back to $H_{2n}^{\ge 0}$ with $H_{2n}^{>0}$ acting trivially, and define the restricted coinduced module
 \[
-  X_k = \ker(d_+) \cap \ker(d_-), \quad
-  Y_k = \ker(d_-), \quad
-  Z_k = \ker(d_+), \quad
+  \F_\lambda := \operatorname{CoInd}_{\spn}^{H_{2n}}(\lambda)
+              = \operatorname{Hom}^{\mathrm{fin}}_{H_{2n}^{\ge 0}}\bigl(U(H_{2n}), \lambda\bigr)
+              \cong \CC[x_1,\dots,x_{2n}] \otimes \lambda,
+\]
+where $\operatorname{Hom}^{\mathrm{fin}}$ denotes functionals supported on finitely many PBW degrees in $U(H_{2n}^{-1})$. Similarly $\G_{\underline{\mu}} := \operatorname{CoInd}_{\gln}^{W_{2n}}(\underline{\mu})$. By Rudakov \cite{R75}, $\F_\lambda$ is irreducible whenever $\lambda \neq (1^k)$.
+
+Let $\Lambda = \iota_\pi := \sum_{i=1}^n \iota_{\partial_{i+n}}\iota_{\partial_i}$ be contraction with the Poisson bivector, $L := \omega \wedge -$, and $H\alpha = (n-k)\alpha$ on $\Omega^k(\CC^{2n})$. For $0 \le k \le n$, $\F_{(1^k)}$ is realized inside $\Omega^k(\CC^{2n})$ as $\ker(\Lambda)$, the space of primitive $k$-forms. By symplectic Hodge theory, the exterior derivative restricted to $\F_{(1^k)}$ decomposes into two $H_{2n}$-equivariant components
+\[
+  d|_{\F_{(1^k)}} = d_+ + d_- : \F_{(1^k)} \longrightarrow \F_{(1^{k+1})} \oplus L\bigl(\F_{(1^{k-1})}\bigr)
+\]
+(where $\F_{(1^{n+1})} = 0$ and $\F_{(1^{-1})} = 0$; note that the full space $\Omega^{k+1}(\CC^{2n})$ also contains higher Lefschetz summands $L^2(\F_{(1^{k-3})}) \oplus \cdots$, which vanish on $d(\F_{(1^k)})$). For $1 \le k \le n-1$, define the $H_{2n}$-submodules
+\[
+  X_k = \ker(d_+) \cap \ker(d_-), \qquad
+  Y_k = \ker(d_-), \qquad
+  Z_k = \ker(d_+), \qquad
   T_k = Y_k + Z_k.
 \]
-By \cite[Thm.~2.5]{BJ13} (from \cite{R75}), for $1 \le k \le n-1$ the complete lattice of $H_{2n}$-submodules of $\F_{(1^k)}$ is
+By \cite[Thm.~2.5]{BJ13} (from \cite{R75}), the complete lattice of $H_{2n}$-submodules of $\F_{(1^k)}$ for $1 \le k \le n-1$ is $0 \subsetneq X_k \subsetneq Y_k, Z_k \subsetneq T_k \subsetneq \F_{(1^k)}$ with $Y_k \cap Z_k = X_k$. Hence the composition factors of $\F_{(1^k)}$ are $X_k$, $Y_k/X_k$, $Z_k/X_k$, and $U_k := \F_{(1^k)}/T_k$.
+
+\subsection{The Endpoint Module $\F_{(1^n)}$ Has Length at Least $3$}
+
+Bond and Jordan stated in \cite[Thm.~2.6]{BJ13} that for $k = n$, $\F_{(1^n)}$ has length~$2$ with unique proper nonzero submodule $X_n$. That statement conflicts with the primitive-form model.
+
+\begin{proposition}\label{prop:fn-length}
+For every $n \ge 2$, let $X_n = \ker(d) \cap \F_{(1^n)}$ and define the $H_{2n}$-submodule $K := \ker(dd_-) \subseteq \F_{(1^n)}$, where $d\alpha = L(d_-\alpha)$ for $\alpha \in \F_{(1^n)}$ with $d_-\alpha \in \F_{(1^{n-1})}$. Then
 \[
-  0 \subsetneq X_k \subsetneq Y_k \subsetneq T_k \subsetneq \F_{(1^k)}, \qquad
-  X_k \subsetneq Z_k \subsetneq T_k, \qquad Y_k \cap Z_k = X_k.
+  0 \subsetneq X_n \subsetneq K \subsetneq \F_{(1^n)}.
 \]
-Thus the composition factors of $\F_{(1^k)}$ are $X_k$, $Y_k/X_k$, $Z_k/X_k$, and $\F_{(1^k)}/T_k$. For $k = 0, n$, $\F_{(1^k)}$ has length $2$ with unique proper nonzero submodule $X_k$ (\cite[Thm.~2.6]{BJ13}).
+In particular, $\F_{(1^n)}$ has Jordan-H\"older length at least $3$.
+\end{proposition}
 
-We recall the two $H_{2n}$-equivariant-up-to-$\partial_\ell$ maps from \cite[Sec.~5]{BJ13}:
-\begin{align*}
-  \phi_s(u \otimes v) &= \sum_{i=1}^n \bigl([x_i u, v \wedge dx_{i+n} \wedge \omega^s] - [x_{i+n} u, v \wedge dx_i \wedge \omega^s]\bigr), \\
-  \psi_s(v) &= \sum_{i=1}^n \bigl([\omega^s x_{i+n}, d(v x_i)] - [\omega^s x_i, d(v x_{i+n})]\bigr),
-\end{align*}
-where $[a, b]$ denotes the image in $B_3(A_{2n}) = L_3(A_{2n})/L_4(A_{2n})$ under the Feigin-Shoikhet surjection $\Omega^{\mathrm{even}}(\CC^{2n}) \otimes \Omega^{\mathrm{even},+}_{\mathrm{ex}}(\CC^{2n}) \twoheadrightarrow B_3(A_{2n})$.
+\begin{proof}
+Because both $d_-$ and $d$ commute with the $H_{2n}$-action, $K = \ker(dd_-)$ is an $H_{2n}$-submodule containing $X_n = \ker(d_-)$. The constant form $a_n = dx_1 \wedge \cdots \wedge dx_n$ is nonzero and lies in $X_n$. Put $b := dx_2 \wedge \cdots \wedge dx_n$, and consider the primitive $n$-forms
+\[
+  \alpha := x_{n+1} a_n, \qquad \beta := x_{n+1}^2 a_n.
+\]
+(Both are primitive because no symplectic pair $(dx_i, dx_{i+n})$ appears in $a_n$.) Direct differentiation gives
+\[
+  d\alpha = dx_{n+1} \wedge dx_1 \wedge b = -dx_1 \wedge dx_{n+1} \wedge b = -\omega \wedge b,
+\]
+so $d_-\alpha = -b \neq 0$ (hence $\alpha \notin X_n$) while $dd_-\alpha = -db = 0$ (hence $\alpha \in K$). On the other hand,
+\[
+  d\beta = -2 x_{n+1}\,\omega \wedge b, \qquad d_-\beta = -2 x_{n+1} b, \qquad dd_-\beta = -2\, dx_{n+1} \wedge b \neq 0,
+\]
+so $\beta \in \F_{(1^n)} \setminus K$. Thus every inclusion is strict.
+\end{proof}
 
-\subsection{Exact Symplectic Branching for All Odd \texorpdfstring{$1 \le k \le 2n-1$}{1 <= k <= 2n-1}}
+\subsection{Exact Symplectic Branching for All Odd $1 \le k \le 2n-1$}
 
-By \cite[Thm.~1.8]{AJ}, $B_3(A_{2n}) \cong \bigoplus_{i=1}^n \G_{\underline{(2,1^{2i-1})}}$ as a $W_{2n}$-module. In \cite{BJ13}, the restriction $\operatorname{Res}^{\gln}_{\spn}(\underline{(2,1^k)})$ was stated for $k \le n-1$ (with a minor upper-limit typo $(k+1)/2$ in place of $(k-1)/2$). Using the exact character identity $s_{(2,1^k)} = e_{k+1} e_1 - e_{k+2}$ and the symplectic duality $e_r = e_{2n-r}$ on $\mathrm{Sp}_{2n}$, we obtain the complete branching for all odd $1 \le k \le 2n-1$:
+By \cite[Thm.~1.8]{AJ}, $B_3(A_{2n}) \cong \bigoplus_{i=1}^n \G_{\underline{(2,1^{2i-1})}}$ as a $W_{2n}$-module. Extending \cite[Sec.~5]{BJ13} (where the restriction was stated for $k \le n-1$ with a minor upper-limit typo $(k+1)/2$ in place of $(k-1)/2$) to the full range $1 \le k \le 2n-1$:
 
 \begin{proposition}\label{prop:branching}
-For every $n \ge 2$ and every odd $k \in \{1,3,\dots,2n-1\}$:
+For every $n \ge 2$ and every odd $k \in \{1, 3, \dots, 2n-1\}$:
 \begin{enumerate}
-  \item If $1 \le k \le n-1$:
+  \item If $1 \le k \le n-1$, then
   \[
     \operatorname{Res}^{\gln}_{\spn}\bigl(\underline{(2,1^k)}\bigr)
     = \bigoplus_{s=0}^{(k-1)/2} \bigl((2,1^{k-2s}) \oplus (1^{k-2s})\bigr).
   \]
-  \item If $k = n$ ($n$ odd):
+  \item If $k = n$ ($n$ odd), then
   \[
     \operatorname{Res}^{\gln}_{\spn}\bigl(\underline{(2,1^n)}\bigr)
     = (1^n) \oplus \bigoplus_{s=1}^{(n-1)/2} \bigl((2,1^{n-2s}) \oplus (1^{n-2s})\bigr).
   \]
-  \item If $n+1 \le k \le 2n-1$, setting $m = 2n-2-k$ (odd, $-1 \le m \le n-3$):
+  \item If $n+1 \le k \le 2n-1$, set $m = 2n-2-k$ (odd, $-1 \le m \le n-3$). Then
   \[
     \operatorname{Res}^{\gln}_{\spn}\bigl(\underline{(2,1^k)}\bigr)
     = \begin{cases}
@@ -200,42 +252,47 @@ For every $n \ge 2$ and every odd $k \in \{1,3,\dots,2n-1\}$:
         (1^{m+2}) \oplus \operatorname{Res}^{\gln}_{\spn}\bigl(\underline{(2,1^m)}\bigr) & \text{if } n+1 \le k \le 2n-3.
       \end{cases}
   \]
-  In particular, every irreducible summand $(2,1^r)$ or $(1^r)$ occurring for $k \ge n+1$ satisfies $s = (k-r)/2 \ge 1$ and $r + s \le n$.
+  Every irreducible summand $(2,1^r)$ or $(1^r)$ occurring for $k \ge n+1$ satisfies $s = (k-r)/2 \ge 1$ and $r + s \le n$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For (1), this is \cite[Thm.~2.1]{BJ13} (Fulton-Harris p.~427), since $\underline{(2,1^k)}$ has $k+1 \le n$ rows. For (2), the only diagram of length $n$ in $(1^n) \otimes (1^2)$ is absent; removing an even vertical strip $\eta = (1^{2s})$ leaves $(2,1^{n-2s})$ and $(1^{n-2s})$ for $s \ge 1$, plus $(1^n)$ for $s = 0$ (while $(2,1^n)$ has $n+1 > n$ rows and does not appear). For (3), since $e_r = e_{2n-r}$ on $\mathrm{Sp}_{2n}$,
-\[
-  s_{(2,1^k)} = e_{k+1} e_1 - e_{k+2} = e_{m+1} e_1 - e_m
-              = (e_{m+1} e_1 - e_{m+2}) + (e_{m+2} - e_m)
-              = s_{(2,1^m)} + \mathrm{ch}\bigl((1^{m+2})\bigr),
-\]
-using $\mathrm{ch}((1^r)) = e_r - e_{r-2}$ and $m+2 = 2n-k \le n-1$. The bound $r \le m+2 = 2n-k$ implies $2(k-2s) + 2s = k + r \le 2n$, i.e.\ $r + s \le n$, and $k > n > r$ implies $s = (k-r)/2 \ge 1$.
+Part~(1) is the stable-range restriction formula (Fulton-Harris p.~427, \cite[Thm.~2.1]{BJ13}), since $\underline{(2,1^k)}$ has $k+1 \le n$ rows. Using the $\gln$ Pieri identity $s_{(2,1^k)} = e_{k+1}e_1 - e_{k+2}$ and the symplectic duality $e_r = e_{2n-r}$ on $\mathrm{Sp}_{2n}$:
+\begin{itemize}
+  \item For (2) ($k = n$ odd):
+  \[
+    s_{(2,1^n)} = e_{n+1}e_1 - e_{n+2} = e_{n-1}e_1 - e_{n-2}
+                = (e_{n-1}e_1 - e_n) + (e_n - e_{n-2})
+                = s_{(2,1^{n-2})} + \mathrm{ch}\bigl((1^n)\bigr),
+  \]
+  and applying (1) to $s_{(2,1^{n-2})}$ gives the stated decomposition.
+  \item For (3), at $k = 2n-1$ we have $s_{(2,1^{2n-1})} = e_{2n}e_1 - e_{2n+1} = e_1 = \mathrm{ch}((1^1))$. For $n+1 \le k \le 2n-3$ ($m = 2n-2-k \ge 1$),
+  \[
+    s_{(2,1^k)} = e_{m+1}e_1 - e_m = (e_{m+1}e_1 - e_{m+2}) + (e_{m+2} - e_m)
+                = s_{(2,1^m)} + \mathrm{ch}\bigl((1^{m+2})\bigr),
+  \]
+  with $m+2 = 2n-k \le n-1$. Every summand has $r \le m+2 = 2n-k$, so $2(k-2s) + 2s = k+r \le 2n$ (i.e.\ $r+s \le n$) and $s = (k-r)/2 \ge 1$. \qedhere
+\end{itemize}
 \end{proof}
 
-Proposition~\ref{prop:branching} is independently verified over exact $\ZZ$ characters for all $n \in \{2,3,4,5\}$ and all odd $1 \le k \le 2n-1$ in \texttt{scripts/verify\_zero\_float.py}.
+Proposition~\ref{prop:branching} is independently verified over exact $\ZZ$ character polynomials for all $n \in \{2,3,4,5\}$ and all odd $1 \le k \le 2n-1$ in \texttt{scripts/verify\_zero\_float.py}.
 
-\section{Upper Bound and Vanishing Theorems}\label{sec:upper-bound}
+\section{Exact Vanishing Identities}\label{sec:vanishing}
 
-By \cite[Lem.~3.1]{BJ13}, $B_3(A'_{2n}) \cong B_3(A_{2n}) / \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. As in \cite[Sec.~5]{BJ13}, every $s \ge 1$ summand $\F_{(2,1^{k-2s})}$ and $\F_{(1^{k-2s})}$ in $\operatorname{Res}^{W_{2n}}_{H_{2n}}\G_{\underline{(2,1^k)}}$ (including all summands with $k \ge n+1$, by Proposition~\ref{prop:branching}(3)) is generated by elements carrying an explicit factor $\omega^s$ ($s \ge 1$) and therefore vanishes in $B_3(A'_{2n})$. Thus the only possible surviving summands of $B_3(A'_{2n})$ are the images of:
+Recall the Feigin-Shoikhet surjection $\Omega^{\mathrm{even}}(\CC^{2n}) \otimes \Omega^{\mathrm{even},+}_{\mathrm{ex}}(\CC^{2n}) \twoheadrightarrow B_3(A_{2n})$, $a \otimes b \mapsto [a, b]$ \cite{FS}, relying on $[M_3, L_2] \subset L_4$ and $L_2 \cap M_3 = L_3$. For any even form $u$ and any generator $x_m$, $[u, x_m]_\ast = 2\,du \wedge dx_m$ in $A_{2n}/M_3$. For any exact odd form $v \in \Omega^{\mathrm{odd}}_{\mathrm{ex}}(\CC^{2n})$ (so $v \wedge dx_b$ is closed and exact), define
 \[
-  \bigoplus_{\substack{1 \le k \le n-1 \\ k\text{ odd}}} \bigl(\F_{(2,1^k)} \oplus \F_{(1^k)}\bigr)
-  \;\oplus\;
-  \begin{cases}
-    \F_{(1^n)} & \text{if $n \ge 3$ is odd}, \\
-    0 & \text{if $n \ge 2$ is even}.
-  \end{cases}
+  \phi_0(1 \otimes v) := \sum_{i=1}^n \bigl([x_i, v \wedge dx_{i+n}] - [x_{i+n}, v \wedge dx_i]\bigr) \in B_3(A_{2n}).
 \]
+(Note that changing an inner commutator lift by an element of $L_3$ changes the outer bracket only by an element of $L_4$, so $\phi_0(1 \otimes v)$ is well defined in $B_3(A_{2n})$.)
 
-\subsection{Vanishing of \texorpdfstring{$X_k$}{X\_k} for All Odd \texorpdfstring{$1 \le k \le n$}{1 <= k <= n}}
+\subsection{Vanishing of the Image of $X_k$ for All Odd $1 \le k \le n$}
 
 \begin{proposition}\label{prop:xk-zero}
-For every $n \ge 2$ and every odd $1 \le k \le n$, the distinguished cyclic vector $\bx_{k,0} = \phi_0(1 \otimes a_k)$ satisfies $\bx_{k,0} \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. Consequently, $X_k$ is annihilated in $B_3(A'_{2n})$.
+For every $n \ge 2$ and every odd $1 \le k \le n$, the distinguished cyclic vector $\bx_{k,0} = \phi_0(1 \otimes a_k)$ satisfies $\bx_{k,0} \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. Hence the image of $X_k$ vanishes in $B_3(A'_{2n})$.
 \end{proposition}
 
 \begin{proof}
-Since $k$ is odd, $q_k^+ = -q_k \in \Omega^{k-1}(\CC^{2n})$ is an even-degree form with $dq_k^+ = k a_k$. Let $\widehat{q}_k \in A_{2n}$ be a lift of $q_k^+$ under the Feigin-Shoikhet isomorphism. In $(A_{2n}/M_3, \ast)$, for any even form $u$ and any generator $x_m$, $[u, x_m]_\ast = 2\, du \wedge dx_m$. Applying the associative Jacobi identity $[w, [a, b]] = [a, [w, b]] - [b, [w, a]]$ (Lean theorem \texttt{symp\_jacobi\_sum}) to $\omega = \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}]$ gives, in $B_3(A_{2n})$,
+Since $k$ is odd, $q_k^+ = -q_k$ has even exterior degree $k-1$ and satisfies $dq_k^+ = k a_k$ (Remark~\ref{rem:sign-audit}). Let $\widehat{q}_k \in A_{2n}$ be a lift of $q_k^+$ under the Feigin-Shoikhet isomorphism. Applying the associative Jacobi identity $[w, [a, b]] = [a, [w, b]] - [b, [w, a]]$ to $\omega = \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}]$ gives, in $B_3(A_{2n})$,
 \begin{multline*}
   [\widehat{q}_k, \omega]
   = \frac{1}{2}\sum_{i=1}^n \bigl([x_i, [\widehat{q}_k, x_{i+n}]] - [x_{i+n}, [\widehat{q}_k, x_i]]\bigr) \\
@@ -243,265 +300,304 @@ Since $k$ is odd, $q_k^+ = -q_k \in \Omega^{k-1}(\CC^{2n})$ is an even-degree fo
   = k\,\phi_0(1 \otimes a_k)
   = k\,\bx_{k,0}.
 \end{multline*}
-Hence $\bx_{k,0} = \frac{1}{k}[\widehat{q}_k, \omega] \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. Since $\bx_{k,0}$ generates the irreducible submodule $X_k$, $X_k$ maps to $0$ in $B_3(A'_{2n})$.
+Hence $\bx_{k,0} = \frac{1}{k}[\widehat{q}_k, \omega] \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. Because $\bx_{k,0}$ generates the irreducible submodule $X_k$, its image vanishes in $B_3(A'_{2n})$.
 \end{proof}
 
-\subsection{Vanishing of \texorpdfstring{$Y_{n-1}/X_{n-1}$}{Y\_(n-1)/X\_(n-1)} for All Even \texorpdfstring{$n \ge 2$}{n >= 2}}
+\subsection{Boundary Fedosov Vanishing for Even $n \ge 2$}
 
 \begin{proposition}\label{prop:ynm1-zero}
-For every even $n \ge 2$, the distinguished cyclic vector $\by_{n-1,0} = \sum_{j=1}^n [\tilde{p}_{j,n}, x_j \omega]$ (where $\tilde{p}_{j,n} \in \Omega^{n-2}(\CC^{2n})$ satisfies $d\tilde{p}_{j,n} = p_{j,n}$) lies in $L_3(A_{2n}) \cap \langle\omega\rangle$. Consequently, $Y_{n-1}/X_{n-1}$ vanishes in $B_3(A'_{2n})$.
+For every even $n \ge 2$, let $\tilde{p}_{j,n} := \frac{1}{n-1}\iota_E(p_{j,n}) \in \Omega^{n-2}(\CC^{2n})$ be the canonical homogeneous Euler primitive of $p_{j,n}$ (where $E = \sum_{r=1}^n x_r \partial_r$), so that $d\tilde{p}_{j,n} = p_{j,n}$. For any Feigin-Shoikhet lifts $\widehat{p}_{j,n}$ of $\tilde{p}_{j,n}$ and $\widehat{x_j\omega}$ of $x_j\omega$, the sum
+\[
+  S_n := \sum_{j=1}^n [\widehat{p}_{j,n},\, \widehat{x_j\omega}]
+\]
+lies in $L_3(A_{2n}) \cap \langle\omega\rangle$ (provided $\widehat{x_j\omega}$ is chosen inside $\langle\omega\rangle$, e.g.\ $x_j\omega$).
 \end{proposition}
 
 \begin{proof}
-Since $n$ is even, both $\tilde{p}_{j,n}$ (degree $n-2$) and $x_j \omega$ (degree $2$) are even forms. Their Fedosov commutator in $A_{2n}/M_3 \cong \Omega^{\mathrm{even}}(\CC^{2n})$ is
+Since $n$ is even, both $\tilde{p}_{j,n}$ (exterior degree $n-2$) and $x_j\omega$ (exterior degree $2$) are even forms. Moving $dx_j$ past $n-j$ one-forms gives $p_{j,n} \wedge dx_j = (-1)^j (-1)^{n-j} a_n = a_n$. Hence the Fedosov commutator in $A_{2n}/M_3 \cong \Omega^{\mathrm{even}}(\CC^{2n})$ is
 \[
-  \sum_{j=1}^n [\tilde{p}_{j,n}, x_j \omega]_\ast
-  = 2 \sum_{j=1}^n d\tilde{p}_{j,n} \wedge d(x_j \omega)
-  = 2 \sum_{j=1}^n p_{j,n} \wedge dx_j \wedge \omega
-  = 2n\, a_n \wedge \omega.
+  \sum_{j=1}^n [\tilde{p}_{j,n}, x_j\omega]_\ast
+  = 2\sum_{j=1}^n p_{j,n} \wedge dx_j \wedge \omega
+  = 2n\, a_n \wedge \omega = 0,
 \]
-Every summand $dx_i \wedge dx_{i+n}$ of $\omega = \sum_{i=1}^n dx_i \wedge dx_{i+n}$ shares the factor $dx_i$ with $a_n = dx_1 \wedge \cdots \wedge dx_n$, so $a_n \wedge \omega = 0$ identically in $\Omega^{n+2}(\CC^{2n})$. By the Feigin-Shoikhet key lemma $L_2(A_{2n}) \cap M_3(A_{2n}) = L_3(A_{2n})$ \cite{FS}, it follows that $\by_{n-1,0} \in L_3(A_{2n})$. Because $\omega$ appears explicitly as a factor in every summand $[\tilde{p}_{j,n}, x_j \omega]$, we have $\by_{n-1,0} \in L_3(A_{2n}) \cap \langle\omega\rangle$.
+because every term $dx_i \wedge dx_{i+n}$ of $\omega$ shares the factor $dx_i$ with $a_n = dx_1 \wedge \cdots \wedge dx_n$. By the Feigin-Shoikhet key lemma $L_2(A_{2n}) \cap M_3(A_{2n}) = L_3(A_{2n})$ \cite{FS}, $S_n \in L_3(A_{2n})$, and choosing $\widehat{x_j\omega} = x_j\omega$ places $S_n$ manifestly in $L_3(A_{2n}) \cap \langle\omega\rangle$.
 \end{proof}
 
-\subsection{Vanishing of \texorpdfstring{$Z_k/X_k$}{Z\_k/X\_k} for Odd \texorpdfstring{$3 \le k \le n-1$}{3 <= k <= n-1} and \texorpdfstring{$\F_{(1^n)}/X_n$}{F\_(1\^{}n)/X\_n} for Odd \texorpdfstring{$n \ge 3$}{n >= 3}}
+\begin{remark}
+In \cite[Thm.~5.2]{BJ13}, Bond and Jordan identify $\sum_{j=1}^n [\tilde{p}_{j,n}, x_j\omega]$ with the distinguished cyclic vector $\by_{n-1,0}$ (and we check the Euler-primitive Fedosov cancellation over exact integers for $n=2,4,6$ in \texttt{scripts/verify\_zero\_float.py}). We note explicitly that changing $\tilde{p}_{j,n}$ by a closed form can alter the class of $S_n$ in $B_3(A_{2n})$, because $x_j\omega$ is not closed; specifying the canonical Euler primitive $\tilde{p}_{j,n} = \frac{1}{n-1}\iota_E(p_{j,n})$ removes this ambiguity. In the conditional rows of Table~\ref{tab:compare}, we adopt the identification of $S_n$ with $\by_{n-1,0}$ from \cite[Thm.~5.2]{BJ13}.
+\end{remark}
 
-The following theorem establishes the second mechanism refuting Bond-Jordan Conjecture~1.9.
+\subsection{Primitive Generator $\hz_k$ and Exact Feigin-Shoikhet-Jacobi Identity ($3 \le k \le n$ odd)}
 
 \begin{theorem}\label{thm:zk-zero}
-For every $n \ge 3$ and every odd $3 \le k \le n$, the distinguished cyclic vector $\bz_{k,0}$ lies in $\operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. Consequently:
+For every $n \ge 3$ and every odd $3 \le k \le n$:
 \begin{enumerate}
-  \item $Z_k/X_k$ vanishes in $B_3(A'_{2n})$ for all $n \ge 4$ and all odd $3 \le k \le n-1$;
-  \item $\F_{(1^n)}/X_n$ vanishes in $B_3(A'_{2n})$ for all odd $n \ge 3$.
+  \item The form
+  \[
+    \hz_k := \omega \wedge q_{k-1}^+ + (n-k+2)\, y \wedge a_{k-1} \in \Omega^k(\CC^{2n})
+  \]
+  is primitive ($\Lambda\hz_k = 0$) and satisfies $d\hz_k = (2n-k+3)\,\omega \wedge a_{k-1} \neq 0$ and $\Lambda(d\hz_k) = (2n-k+3)(n-k+1)\,a_{k-1} \neq 0$.
+  \item Let $\eta_k := q_{k-1}^+ \wedge y_{\mathrm{BJ}} \in \Omega^{k-1}(\CC^{2n})$. Then $\eta_k$ is an \emph{even}-degree form,
+  \[
+    (k-1)\,\hz_k = (2n-k+3)(\omega \wedge q_{k-1}^+) + 2(n-k+2)\,d\eta_k,
+  \]
+  and for any Feigin-Shoikhet lift $w_k \in A_{2n}$ of $\eta_k$, the exact form $d\eta_k$ satisfies
+  \[
+    [w_k, \omega] = \phi_0(1 \otimes d\eta_k) \in \operatorname{Im}\bigl(L_3(A_{2n}) \cap \langle\omega\rangle\bigr).
+  \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $k \ge 3$ is odd, $k-1 \ge 2$ is even, $q_{k-1}^+ = -q_{k-1}$ has form-degree $k-2$ (odd) with $dq_{k-1}^+ = (k-1)a_{k-1}$, and $y_{\mathrm{BJ}}$ has form-degree $1$ (odd). Hence $\eta_k := q_{k-1}^+ \wedge y_{\mathrm{BJ}} \in \Omega^{k-1}(\CC^{2n})$ is an \emph{even}-degree form. By the Leibniz rule,
-\[
-  d(q_{k-1}^+ \wedge y) = dq_{k-1}^+ \wedge y - q_{k-1}^+ \wedge dy
-                        = (k-1)\, a_{k-1} \wedge y - 2\, q_{k-1}^+ \wedge \omega.
-\]
-Since both $a_{k-1}$ (form-degree $k-1$) and $\omega$ (form-degree $2$) have even form-degree, $a_{k-1} \wedge y = y \wedge a_{k-1}$ and $q_{k-1}^+ \wedge \omega = \omega \wedge q_{k-1}^+$. Thus we obtain the exact differential-form identity
-\begin{align*}
-  (2n - 3k + 5)(\omega \wedge q_{k-1}^+) &+ (n - k + 2)\,d(q_{k-1}^+ \wedge y) \\
-  &= \bigl((2n - 3k + 5) - 2(n - k + 2)\bigr)(\omega \wedge q_{k-1}^+)
-     + (k-1)(n - k + 2)(y \wedge a_{k-1}) \\
-  &= -(k-1)\bigl(\omega \wedge q_{k-1}^+ - (n - k + 2)(y \wedge a_{k-1})\bigr)
-   = -(k-1)\,\hz_k,
-\end{align*}
-where $\hz_k = \omega \wedge q_{k-1}^+ - 2(n-k+2)\, y_{\mathrm{BJ}} \wedge a_{k-1}$ is the generator of $Z_k \subset \F_{(1^k)}$ (with the verified sign of Remark~\ref{rem:sign-audit}; the coefficient cancellation $(2n-3k+5) - 2(n-k+2) = -(k-1)$ is Lean theorem \texttt{zk\_coeff\_cancellation}). Note that in \cite[Thm.~5.2]{BJ13}, the first term carried a $+$ sign instead of $-$ because of the sign discrepancy in $dq_m$; both terms nonetheless lie in $\langle\omega\rangle$ regardless of sign.
+Since $k \ge 3$ is odd, $k-1 \ge 2$ is even, $q_{k-1}^+ = -q_{k-1}$ has exterior degree $k-2$ (odd) with $dq_{k-1}^+ = (k-1)a_{k-1}$, and $y_{\mathrm{BJ}}$ has exterior degree $1$ (odd).
 
-Applying $\phi_0(1 \otimes -)$ gives, in $B_3(A_{2n})$,
+For (1), standard symplectic contractions give $\Lambda(\omega \wedge q_{k-1}^+) = (n-k+2)q_{k-1}^+$ (as $q_{k-1}^+$ is primitive of exterior degree $k-2$). For $\Lambda(y \wedge a_{k-1})$, the terms $-x_{i+n} dx_i \wedge a_{k-1}$ contain no $dx_{i+n}$ and are killed by $\iota_{\partial_{i+n}}$, while on $x_j dx_{j+n} \wedge a_{k-1}$ ($1 \le j \le k-1$) moving $\iota_{\partial_j}$ past $dx_{j+n}$ and $dx_1,\dots,dx_{j-1}$ gives sign $(-1)^j$. Thus
 \[
-  -(k-1)\,\bz_{k,0} = (2n - 3k + 5)\,\phi_0(1 \otimes \omega \wedge q_{k-1}^+)
-                      + 2(n - k + 2)\,\phi_0(1 \otimes d\eta_k).
+  \Lambda(y \wedge a_{k-1}) = \sum_{j=1}^{k-1} (-1)^j x_j\, dx_1 \wedge \cdots \wedge \widehat{dx_j} \wedge \cdots \wedge dx_{k-1} = q_{k-1} = -q_{k-1}^+.
 \]
-The first term carries an explicit factor of $\omega$, so it lies in $\operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. For the second term, because $\eta_k = q_{k-1}^+ \wedge y_{\mathrm{BJ}} \in \Omega^{k-1}(\CC^{2n})$ is an \emph{even}-degree form, it admits a lift $w_k \in A_{2n}$ under the Feigin-Shoikhet isomorphism $A_{2n}/M_3 \cong \Omega^{\mathrm{even}}(\CC^{2n})$. Applying the associative Jacobi identity (Lean theorem \texttt{symp\_jacobi\_sum}) yields
+Hence $\Lambda\hz_k = (n-k+2)q_{k-1}^+ - (n-k+2)q_{k-1}^+ = 0$. (Note that in \cite[Sec.~5]{BJ13} the opposite sign occurred because of the $dq_m$ sign discrepancy in Remark~\ref{rem:sign-audit}.) Differentiating gives
+\[
+  d\hz_k = (k-1)\,\omega \wedge a_{k-1} + 2(n-k+2)\,\omega \wedge a_{k-1} = (2n-k+3)\,\omega \wedge a_{k-1},
+\]
+and since $a_{k-1}$ is primitive of exterior degree $k-1$, $\Lambda(\omega \wedge a_{k-1}) = (n-k+1)a_{k-1}$.
+
+For (2), $\eta_k = q_{k-1}^+ \wedge y_{\mathrm{BJ}}$ has even exterior degree $(k-2) + 1 = k-1$. By the Leibniz rule,
+\[
+  2\,d\eta_k = d(q_{k-1}^+ \wedge y) = dq_{k-1}^+ \wedge y - q_{k-1}^+ \wedge dy
+             = (k-1)\, y \wedge a_{k-1} - 2\,\omega \wedge q_{k-1}^+,
+\]
+since both $a_{k-1}$ (degree $k-1$) and $\omega$ (degree $2$) are even. Multiplying $\hz_k$ by $(k-1)$ and substituting $(k-1)\,y \wedge a_{k-1} = 2\,d\eta_k + 2\,\omega \wedge q_{k-1}^+$ yields
+\[
+  (k-1)\,\hz_k = \bigl((k-1) + 2(n-k+2)\bigr)(\omega \wedge q_{k-1}^+) + 2(n-k+2)\,d\eta_k
+               = (2n-k+3)(\omega \wedge q_{k-1}^+) + 2(n-k+2)\,d\eta_k.
+\]
+Finally, since $\eta_k$ is an even-degree form, it lifts to an element $w_k \in A_{2n}$ under $A_{2n}/M_3 \cong \Omega^{\mathrm{even}}(\CC^{2n})$. Applying the associative Jacobi identity to $\omega = \frac{1}{2}\sum_{i=1}^n [x_i, x_{i+n}]$ gives, in $B_3(A_{2n})$,
 \begin{multline*}
   [w_k, \omega]
   = \frac{1}{2}\sum_{i=1}^n \bigl([x_i, [w_k, x_{i+n}]] - [x_{i+n}, [w_k, x_i]]\bigr) \\
   = \sum_{i=1}^n \bigl([x_i, d\eta_k \wedge dx_{i+n}] - [x_{i+n}, d\eta_k \wedge dx_i]\bigr)
-  = \phi_0(1 \otimes d\eta_k)
+  = \phi_0(1 \otimes d\eta_k).
 \end{multline*}
-in $B_3(A_{2n})$. Since $[w_k, \omega] \in L_3(A_{2n}) \cap \langle\omega\rangle$ manifestly, we conclude that $\bz_{k,0} \in \operatorname{Im}(L_3(A_{2n}) \cap \langle\omega\rangle)$. (In \texttt{scripts/verify\_zero\_float.py}, we verify the differential-form identity and all $2n$ partial derivatives $\partial_\ell \hz_k$ for $(n,k) \in \{(3,3),(4,3),(5,3),(6,3),(6,5)\}$, and independently confirm at $(n,k)=(3,3)$ modulo $10^9+7$ and $10^9+9$ that $2\,\partial_3([w_3,\omega]) \equiv 4\,\phi_0(1 \otimes a_2 \wedge dx_6) \pmod{L_4}$ with $\phi_0(1 \otimes a_2 \wedge dx_6) \notin L_4$ and $\phi_0(1 \otimes a_2 \wedge dx_6) \in L_4 + \langle\omega\rangle$.)
-
-For $3 \le k \le n-1$, $\bz_{k,0}$ generates $Z_k$ inside $\F_{(1^k)}$, so $Z_k/X_k = 0$ in $B_3(A'_{2n})$. For $k = n$ odd, $\F_{(1^n)}/X_n$ is irreducible \cite[Thm.~2.6]{BJ13}, and $\bz_{n,0} \notin X_n$ (since $\partial_n \bz_{n,0}$ is a nonzero multiple of $\phi_0(1 \otimes a_{n-1} \wedge dx_{2n}) \neq 0$ in $B_3(A_{2n})$, as $n-k+2 = 2 \neq 0$); hence $\bz_{n,0}$ generates $\F_{(1^n)}/X_n$, which therefore vanishes in $B_3(A'_{2n})$.
+Here $d\eta_k$ is exact, so $\phi_0(1 \otimes d\eta_k)$ is strictly within the domain of $\phi_0$, and $[w_k, \omega]$ lies manifestly in $L_3(A_{2n}) \cap \langle\omega\rangle$.
 \end{proof}
+
+\begin{remark}[Domain note and exact $(n,k)=(3,3)$ scaling check]
+Unlike $d\eta_k$, the form $\omega \wedge q_{k-1}^+$ is not closed, so $\phi_0(1 \otimes -)$ cannot be applied directly to it; in \cite[Thm.~5.2]{BJ13}, the corresponding contribution arises from $\by_{k,1}$ (which is defined using $\phi_1, \psi_1$ on closed forms carrying an explicit factor of $\omega$). Eliminating $Z_k/X_k$ inside $\F_{(1^k)}$ for Table~\ref{tab:compare} therefore depends on the higher-$s$ vanishing of $\by_{k,1}$. As a concrete scaling check of Theorem~\ref{thm:zk-zero}(2) at $(n,k)=(3,3)$ in \texttt{scripts/verify\_zero\_float.py}, set $\omega_2 := 2\omega = \sum_{i=1}^3 [x_i, x_{i+3}]$, let $w_3$ lift $4\eta_3 = 2q_2^+ \wedge y$, and let $\Phi_{a_2 \wedge dx_6}$ denote the $\phi_0$-expression built with $\operatorname{lift}_4(a,b,c,d) = [x_a,x_b][x_c,x_d]$ (which carries the factor $2^2 = 4$ relative to $dx_a \wedge dx_b \wedge dx_c \wedge dx_d$). Then $[w_3,\omega_2] = 8[\widehat{\eta}_3,\omega]$ and $\Phi_{a_2\wedge dx_6} = 4\,\phi_0(1 \otimes a_2 \wedge dx_6)$, while $\partial_3 d\eta_3 = a_2 \wedge dx_6$. Modulo the two primes $10^9+7$ and $10^9+9$ (with $\Phi_{a_2\wedge dx_6} \notin L_4$ and $\Phi_{a_2\wedge dx_6} \in L_4 + \langle\omega\rangle$), the script verifies $2\,\partial_3([w_3,\omega_2]) \equiv 4\,\Phi_{a_2\wedge dx_6} \pmod{L_4}$; dividing by $16$ matches the exact Jacobi identity $\partial_3([\widehat{\eta}_3,\omega]) \equiv \phi_0(1 \otimes a_2 \wedge dx_6) \pmod{L_4}$.
+\end{remark}
 
 \section{Nonvanishing of \texorpdfstring{$\F_{(2,1^k)}$}{F\_(2,1\^{}k)} and \texorpdfstring{$Z_1/X_1$}{Z\_1/X\_1}}\label{sec:v-z1}
 
 \begin{proposition}\label{prop:v-nonzero}
-For every $n \ge 2$ and every odd $1 \le k \le n-1$, the distinguished cyclic vector $v_{k,0}$ is nonzero in $B_3(A'_{2n})$, so the irreducible factor $\F_{(2,1^k)}$ occurs in $B_3(A'_{2n})$.
+For every $n \ge 2$ and every odd $1 \le k \le n-1$, the distinguished hook cyclic vector $v_{k,0}$ is nonzero in $B_3(A'_{2n})$, so $\F_{(2,1^k)}$ occurs in $B_3(A'_{2n})$.
 \end{proposition}
 
 \begin{proof}
-Define the algebra homomorphism $r : A_{2n} \to A_n = \CC\langle x_1,\dots,x_n\rangle$ by $r(x_i) = x_i$ and $r(x_{i+n}) = 0$ for $1 \le i \le n$. Since $r(\omega) = 0$, $r$ descends to an algebra homomorphism $\bar{r} : A'_{2n} \to A_n$ and hence induces a linear map $B_3(A'_{2n}) \to B_3(A_n)$. Because $v_{k,0} = [x_1, dx_1 \wedge \cdots \wedge dx_{k+1}]$ involves only $x_1,\dots,x_{k+1}$ with $k+1 \le n$, $\bar{r}(v_{k,0})$ is the corresponding vector in $B_3(A_n)$, which is nonzero by \cite[Prop.~5.11]{AJ} (as cited in \cite[Lem.~5.1]{BJ13}).
+The algebra homomorphism $r : A_{2n} \to A_n = \CC\langle x_1,\dots,x_n\rangle$ sending $x_i \mapsto x_i$ and $x_{i+n} \mapsto 0$ ($1 \le i \le n$) satisfies $r(\omega) = 0$, hence descends to $A'_{2n} \to A_n$ and induces $B_3(A'_{2n}) \to B_3(A_n)$. Since $k+1 \le n$, the vector $v_{k,0} = [x_1, dx_1 \wedge \cdots \wedge dx_{k+1}]$ involves only $x_1,\dots,x_{k+1}$, so its image is the corresponding vector in $B_3(A_n)$, which is nonzero by \cite[Prop.~5.11]{AJ} (cf.\ \cite[Lem.~5.1]{BJ13}).
 \end{proof}
 
-Next we recall a general criterion for degree-$4$ functionals vanishing on $L_4$.
-
-\begin{lemma}[Word-reversal criterion]\label{lem:pal-ell}
-Let $A$ be a free associative algebra on an alphabet $S$, and let $w = s_1 s_2 s_3 s_4$ be a word of length $4$. Denote its reversal by $\mathrm{rev}(w) = s_4 s_3 s_2 s_1$. Then the two-term linear functional
-\[
-  \ell_w(u) := \operatorname{coeff}_w(u) + \operatorname{coeff}_{\mathrm{rev}(w)}(u)
-\]
-vanishes identically on the degree-$4$ homogeneous component of $L_4(A)$. Moreover, if $S = \{x_1,\dots,x_{2n}\}$ and neither $w$ nor $\mathrm{rev}(w)$ contains an adjacent symplectic pair $x_i x_{i+n}$ or $x_{i+n} x_i$, then $\ell_w$ also vanishes on the degree-$4$ component of $\langle\omega\rangle$.
+\begin{lemma}[Degree-$4$ word-reversal criterion]\label{lem:pal-ell}
+Let $A$ be a free associative algebra on an alphabet $S$, and let $w = s_1 s_2 s_3 s_4$ be a word of length $4$ with reversal $\mathrm{rev}(w) = s_4 s_3 s_2 s_1$. The linear functional $\ell_w(u) := \operatorname{coeff}_w(u) + \operatorname{coeff}_{\mathrm{rev}(w)}(u)$ vanishes identically on the degree-$4$ homogeneous component of $L_4(A)$. Moreover, if $S = \{x_1,\dots,x_{2n}\}$ and neither $w$ nor $\mathrm{rev}(w)$ contains an adjacent symplectic pair $x_i x_{i+n}$ or $x_{i+n} x_i$, then $\ell_w$ also vanishes on the degree-$4$ component of $\langle\omega\rangle$.
 \end{lemma}
 
 \begin{proof}
-The degree-$4$ component of $L_4(A)$ is spanned by right-nested commutators $[a,[b,[c,d]]]$ and paired commutators $[[a,b],[c,d]]$ with $a,b,c,d \in S$. Under the anti-automorphism $\mathrm{rev}$, any commutator satisfies $\mathrm{rev}([u,v]) = -[\mathrm{rev}(u),\mathrm{rev}(v)]$; for a $4$-fold commutator of length-$1$ letters, $\mathrm{rev}(c) = -c$ (three minus signs). Hence $\ell_w(c) = \ell_w(\mathrm{rev}(c)) = -\ell_w(c)$, so $\ell_w(c) = 0$. (Formalized in Pure-\texttt{Init} Lean as \texttt{palEll\_rev\_anti}, \texttt{palEll\_l4Right}, and \texttt{palEll\_l4Pair}.) The degree-$4$ component of $\langle\omega\rangle$ is spanned by $u\omega v$ with $\deg u + \deg v = 2$, every monomial of which contains an adjacent symplectic pair $x_i x_{i+n}$ or $x_{i+n} x_i$.
+The degree-$4$ component of $L_4(A)$ is spanned by $4$-fold commutators $[a,[b,[c,d]]]$ and $[[a,b],[c,d]]$ of length-$1$ letters. Under the anti-automorphism $\mathrm{rev}$, any commutator satisfies $\mathrm{rev}([u,v]) = -[\mathrm{rev}(u),\mathrm{rev}(v)]$, so every $4$-fold commutator $c$ of letters satisfies $\mathrm{rev}(c) = -c$. Hence $\ell_w(c) = \ell_w(\mathrm{rev}(c)) = -\ell_w(c)$, so $\ell_w(c) = 0$. Every monomial in the degree-$4$ component of $\langle\omega\rangle$ is a product $u x_i x_{i+n} v$ or $u x_{i+n} x_i v$ with $\deg u + \deg v = 2$, which contains an adjacent symplectic pair.
 \end{proof}
 
 \begin{theorem}\label{thm:z1-nonzero}
-For every $n \ge 2$, the distinguished cyclic vector $\bz_{1,0}$ is nonzero in $B_3(A'_{2n})$. Consequently, both $Z_1/X_1$ and $\F_{(1)}/T_1$ occur in $B_3(A'_{2n})$.
+For every $n \ge 2$, define the associative element
+\begin{align*}
+  \bz_{1,0}^{\mathrm{lift}} &:= \sum_{i=1}^n \bigl([x_i, d_i^{(+)}] - [x_{i+n}, d_i^{(-)}]\bigr), \\
+  d_i^{(+)} &:= \sum_{j=1}^n \bigl([x_{i+n} x_j, x_{j+n}] - [x_{j+n} x_{i+n}, x_j]\bigr), \qquad
+  d_i^{(-)} := \sum_{j=1}^n \bigl([x_i x_j, x_{j+n}] - [x_{j+n} x_i, x_j]\bigr).
+\end{align*}
+Then $\bz_{1,0}^{\mathrm{lift}}$ satisfies $\partial_\ell \bz_{1,0}^{\mathrm{lift}} = -6[x_{\ell+n}, \omega]$ ($1 \le \ell \le n$) and $\partial_\ell \bz_{1,0}^{\mathrm{lift}} = +6[x_{\ell-n}, \omega]$ ($n+1 \le \ell \le 2n$), and is nonzero in $B_3(A'_{2n})$.
 \end{theorem}
 
 \begin{proof}
-Define $r_2 : A_{2n} \to A_4$ by $r_2(x_1)=x_1$, $r_2(x_2)=x_2$, $r_2(x_{n+1})=x_3$, $r_2(x_{n+2})=x_4$, and all other generators to $0$. Then $r_2(\omega_{2n}) = \omega_4$, so $r_2$ descends to $B_3(A'_{2n}) \to B_3(A'_4)$ and maps $\bz_{1,0}(n)$ to $\bz_{1,0}(2)$. In $A_4$ (with generators $x_1, x_2, x_3, x_4$ where $x_3 = x_{n+1}$ and $x_4 = x_{n+2}$), consider the word
-\[
-  w_z := x_1 x_{n+2} x_{n+1} x_2 = x_1 x_4 x_3 x_2, \qquad \mathrm{rev}(w_z) = x_2 x_3 x_4 x_1.
-\]
-Neither $w_z$ nor $\mathrm{rev}(w_z)$ contains an adjacent symplectic pair (Lean theorems \texttt{wz\_no\_adj\_symp} and \texttt{wz\_rev\_no\_adj\_symp}, holding for all $n \ge 2$). By Lemma~\ref{lem:pal-ell}, $\ell_z := \ell_{w_z}$ vanishes on $(L_4(A_4) + \langle\omega_4\rangle)_4$.
-
-We compute $\ell_z(\bz_{1,0}(2))$ directly from the exact associative lift
-\begin{align*}
-  \bz_{1,0} &= \sum_{i=1}^n \bigl([x_i, d_i^{(+)}] - [x_{i+n}, d_i^{(-)}]\bigr), \\
-  d_i^{(+)} &= \sum_{j=1}^n \bigl([x_{i+n} x_j, x_{j+n}] - [x_{j+n} x_{i+n}, x_j]\bigr), \qquad
-  d_i^{(-)} = \sum_{j=1}^n \bigl([x_i x_j, x_{j+n}] - [x_{j+n} x_i, x_j]\bigr),
-\end{align*}
-which matches Bond-Jordan's formula $\bz_{1,0} = \sum_i ([x_i, d(x_{i+n} y)] - [x_{i+n}, d(x_i y)])$ since $[ab, c]_\ast = 2\, d(ab) \wedge dc$ and $d(x_a y) = \sum_j (d(x_a x_j) \wedge dx_{j+n} - d(x_{j+n} x_a) \wedge dx_j)$ (up to the common nonzero scalar factor $2$). In $\bz_{1,0}(2)$, the only summands contributing to $w_z = x_1 x_4 x_3 x_2$ or $\mathrm{rev}(w_z) = x_2 x_3 x_4 x_1$ are:
+Since $[ab, c]_\ast = 2\,d(ab) \wedge dc$, $d_i^{(+)}$ lifts $2\,d(x_{i+n} y)$ and $d_i^{(-)}$ lifts $2\,d(x_i y)$, so $\bz_{1,0}^{\mathrm{lift}}$ is a nonzero scalar multiple of $\bz_{1,0}$ in $B_3(A_{2n})$. Differentiating directly (for any $n \ge 2$, using $[u, 1] = 0$):
 \begin{itemize}
-  \item $(i,j)=(1,2)$, $a=3$: $[x_1, [x_3 x_2, x_4]] - [x_1, [x_4 x_3, x_2]]$ contributes $(-1) + (-1) = -2$ to $w_z$ and $0$ to $\mathrm{rev}(w_z)$;
-  \item $(i,j)=(2,1)$, $a=4$: $[x_2, [x_4 x_1, x_3]] - [x_2, [x_3 x_4, x_1]]$ contributes $0$ to $w_z$ and $(-1) + (-1) = -2$ to $\mathrm{rev}(w_z)$.
+  \item For $1 \le \ell \le n$: we have $\partial_\ell d_i^{(+)} = [x_{i+n}, x_{\ell+n}]$ and $\partial_\ell d_i^{(-)} = [x_i, x_{\ell+n}] + 4\delta_{i\ell}\omega$ (since $\sum_{j=1}^n ([x_j, x_{j+n}] - [x_{j+n}, x_j]) = 4\omega$). By the Jacobi identity,
+  \[
+    \partial_\ell \bz_{1,0}^{\mathrm{lift}}
+    = \sum_{i=1}^n \bigl([x_i, [x_{i+n}, x_{\ell+n}]] - [x_{i+n}, [x_i, x_{\ell+n}]]\bigr) - 4[x_{\ell+n}, \omega]
+    = -2[x_{\ell+n}, \omega] - 4[x_{\ell+n}, \omega] = -6[x_{\ell+n}, \omega].
+  \]
+  \item For $n+1 \le \ell \le 2n$, writing $r = \ell - n \in \{1,\dots,n\}$: we have $\partial_{r+n} d_i^{(+)} = -[x_{i+n}, x_r] + 4\delta_{ir}\omega$ and $\partial_{r+n} d_i^{(-)} = -[x_i, x_r]$. By the Jacobi identity,
+  \[
+    \partial_{r+n} \bz_{1,0}^{\mathrm{lift}}
+    = -\sum_{i=1}^n \bigl([x_i, [x_{i+n}, x_r]] - [x_{i+n}, [x_i, x_r]]\bigr) + 4[x_r, \omega]
+    = 2[x_r, \omega] + 4[x_r, \omega] = +6[x_r, \omega].
+  \]
 \end{itemize}
-All remaining $(i,j)$ terms contribute $0$ to both words. Exact expansion in \texttt{scripts/verify\_zero\_float.py} (checking every generator of $L_4(A_4)$ and $\langle\omega_4\rangle$ in weight $(0,0)$, degree $4$) confirms
+This confirms the exact normalization for all $n \ge 2$ (and is also checked explicitly in $A_4$ by \texttt{scripts/verify\_zero\_float.py}).
+
+For nonvanishing, define the retraction $r_2 : A_{2n} \to A_4$ by $r_2(x_1)=x_1$, $r_2(x_2)=x_2$, $r_2(x_{n+1})=x_3$, $r_2(x_{n+2})=x_4$, and all other generators to $0$. Then $r_2(\omega_{2n}) = \omega_4$ and $r_2(\bz_{1,0}^{\mathrm{lift}}(n)) = \bz_{1,0}^{\mathrm{lift}}(2)$. Consider the word
 \[
-  \ell_z(\bz_{1,0}) = -4 \neq 0.
+  w_z := x_1 x_{n+2} x_{n+1} x_2, \qquad \mathrm{rev}(w_z) = x_2 x_{n+1} x_{n+2} x_1.
 \]
-Hence $\bz_{1,0} \neq 0$ in $B_3(A'_{2n})$ for all $n \ge 2$. Since $\bz_{1,0}$ generates $Z_1$ inside $\F_{(1)}$, we have $Z_1 \not\subseteq \ker(\pi|_{\F_{(1)}})$, so by Theorem~\ref{thm:main}'s lattice elimination (Lemma~\ref{lem:lattice} below), both $Z_1/X_1$ and $\F_{(1)}/T_1$ survive in $B_3(A'_{2n})$.
+For every $n \ge 2$, the adjacent index differences in $w_z$ are $n+1, 1, n-1$, none of which equals $n$; hence neither $w_z$ nor $\mathrm{rev}(w_z)$ contains an adjacent symplectic pair. By Lemma~\ref{lem:pal-ell}, $\ell_z := \ell_{w_z}$ vanishes on $(L_4(A_4) + \langle\omega_4\rangle)_4$.
+
+In $\bz_{1,0}^{\mathrm{lift}}(2)$ (with $x_3 = x_{n+1}$, $x_4 = x_{n+2}$), the only summands contributing to $w_z = x_1 x_4 x_3 x_2$ or $\mathrm{rev}(w_z) = x_2 x_3 x_4 x_1$ are:
+\begin{itemize}
+  \item $(i,j)=(1,2)$ in $[x_1, d_1^{(+)}]$: $[x_1, [x_3 x_2, x_4]] - [x_1, [x_4 x_3, x_2]]$ contributes $(-1) + (-1) = -2$ to $w_z$ and $0$ to $\mathrm{rev}(w_z)$;
+  \item $(i,j)=(2,1)$ in $[x_2, d_2^{(+)}]$: $[x_2, [x_4 x_1, x_3]] - [x_2, [x_3 x_4, x_1]]$ contributes $0$ to $w_z$ and $(-1) + (-1) = -2$ to $\mathrm{rev}(w_z)$.
+\end{itemize}
+All other terms contribute $0$ to both words, giving $\ell_z(\bz_{1,0}^{\mathrm{lift}}) = -4 \neq 0$. Thus $\bz_{1,0}^{\mathrm{lift}} \neq 0$ in $B_3(A'_{2n})$ for all $n \ge 2$.
 \end{proof}
 
-\section{Nonvanishing of \texorpdfstring{$Y_k/X_k$}{Y\_k/X\_k} for Odd \texorpdfstring{$1 \le k \le n-2$}{1 <= k <= n-2}}\label{sec:yk-nonzero}
+\section{Nonvanishing of \texorpdfstring{$Y_k/X_k$}{Y\_k/X\_k} for All \texorpdfstring{$n \ge 3$}{n >= 3} and Odd \texorpdfstring{$1 \le k \le n-2$}{1 <= k <= n-2}}\label{sec:yk-nonzero}
 
-In \cite[Sec.~5]{BJ13}, Bond and Jordan wrote ``Clearly $\by_{k,s}$, and thus $\bx_{k,s}$, is divisible by $\omega$ for all $s \ge 0$.'' While this is true for $s \ge 1$ and for $(s, k) = (0, n-1)$ with $n$ even (Proposition~\ref{prop:ynm1-zero}), it is \emph{false} for $s = 0$ and all odd $1 \le k \le n-2$ ($n \ge 3$).
+In \cite[Sec.~5]{BJ13}, Bond and Jordan wrote: ``Clearly $\by_{k,s}$, and thus $\bx_{k,s}$, is divisible by $\omega$ for all $s \ge 0$.'' We prove that this claim is \emph{false} for every $n \ge 3$ and every odd $1 \le k \le n-2$.
 
-\subsection{Explicit Formula for \texorpdfstring{$\by_{k,0}$}{y\_(k,0)} and Counterexample at \texorpdfstring{$2n = 6$}{2n = 6}}
+\subsection{Explicit Representatives, Cyclic-Vector Identification, and $2n = 6$ Counterexample}
 
-For any odd $1 \le k \le n-2$ ($n \ge 3$), define the associative lifts
-\[
-  P_1 := \sum_{j=1}^{k+1} (-1)^j \sum_{i=1}^n
-         \Bigl([x_i x_j, \widehat{p}_{j,k+1,i+n}] - [x_{i+n} x_j, \widehat{p}_{j,k+1,i}]\Bigr),
-  \qquad
-  P_2 := \sum_{i=1}^n
-         \Bigl([x_{i+n}, \widehat{d}(q_{k+1} x_i)] - [x_i, \widehat{d}(q_{k+1} x_{i+n})]\Bigr),
-\]
-where, writing $(o_1 < \cdots < o_k)$ for $\{1,\dots,k+1\} \setminus \{j\}$, we set
+Fix $n \ge 3$ and odd $1 \le k \le n-2$, and set $s := 2^{(k+1)/2}$. For each $j \in \{1,\dots,k+1\}$, let $(o_1 < \cdots < o_k)$ be the ordered complement $\{1,\dots,k+1\} \setminus \{j\}$. Define
 \begin{align*}
-  E(i_1,\dots,i_{2r}) &:= [x_{i_1}, x_{i_2}]\cdots [x_{i_{2r-1}}, x_{i_{2r}}], \\
+  E(i_1,\dots,i_{2r}) &:= [x_{i_1}, x_{i_2}]\cdots [x_{i_{2r-1}}, x_{i_{2r}}] \qquad (E(\emptyset) := 1), \\
   \widehat{p}_{j,k+1,b} &:= \bigl[x_{o_1} E(o_2,\dots,o_k),\, x_b\bigr], \\
-  \widehat{d}(q_{k+1} x_b) &:= \sum_{j=1}^{k+1} (-1)^j \bigl[x_j x_b E(o_1,\dots,o_{k-1}),\, x_{o_k}\bigr]
+  \widehat{d}(q_{k+1} x_b) &:= \sum_{j=1}^{k+1} (-1)^j \bigl[x_j x_b E(o_1,\dots,o_{k-1}),\, x_{o_k}\bigr],
 \end{align*}
-(with $E(\emptyset) = 1$ when $k = 1$). Under the Feigin-Shoikhet product, $[x_a, x_b]_\ast = 2\, dx_a \wedge dx_b$, so both $\widehat{p}_{j,k+1,b}$ and $\widehat{d}(q_{k+1} x_b)$ carry the exact same scalar factor $2^{(k+1)/2}$ relative to the forms $p_{j,k+1} \wedge dx_b$ and $d(q_{k+1} x_b)$. In view of Remark~\ref{rem:sign-audit} (since $q_{k+1} = -q_{k+1}^+$ satisfies $dq_{k+1} = -(k+1)a_{k+1}$), the distinguished cyclic vector $\by_{k,0}$ is proportional to
+and define the associative elements
+\begin{align*}
+  P_1 &:= \sum_{j=1}^{k+1} (-1)^j \sum_{i=1}^n
+          \Bigl([x_i x_j, \widehat{p}_{j,k+1,i+n}] - [x_{i+n} x_j, \widehat{p}_{j,k+1,i}]\Bigr), \\
+  P_2 &:= \sum_{i=1}^n
+          \Bigl([x_{i+n}, \widehat{d}(q_{k+1} x_i)] - [x_i, \widehat{d}(q_{k+1} x_{i+n})]\Bigr), \\
+  Y^{(k)} &:= (k+1) P_1 + P_2.
+\end{align*}
+Under the Feigin-Shoikhet product, $[x_a, x_b]_\ast = 2\,dx_a \wedge dx_b$, so $\widehat{p}_{j,k+1,b}$ maps to $s\,(-1)^j\, p_{j,k+1} \wedge dx_b$ (the outer $(-1)^j$ in $P_1$ cancels this sign) and $\widehat{d}(q_{k+1} x_b)$ maps to $s\,d(q_{k+1} x_b)$. In view of Remark~\ref{rem:sign-audit} ($dq_{k+1} = -(k+1)a_{k+1}$), for any constant $k$-form $v$ write $J_k(v) := \phi_0(1 \otimes v)$.
+
+\begin{proposition}[Cyclic-vector identification]\label{prop:yk-deriv}
+For every $n \ge 3$ and every odd $1 \le k \le n-2$, the vector $Y^{(k)}$ is an $\spn$-highest-weight vector of weight $\rho_{k+1} = (1^{k+1})$ and total associative degree $k+3$ whose translation derivatives in $B_3(A_{2n})$ satisfy
 \[
-  Y^{(k)} := (k+1) P_1 + P_2.
+  \partial_\ell Y^{(k)} = s(k+2)\, J_k(p_{\ell,k+1}) \;\;(1 \le \ell \le k+1), \qquad
+  \partial_\ell Y^{(k)} = 0 \;\;(k+2 \le \ell \le 2n).
 \]
-(Specifically, for $(n,k)=(3,1)$, exact computation in $A_6$ verifies $\partial_1 Y^{(1)} = -3[x_2, \omega]$, $\partial_2 Y^{(1)} = +3[x_1, \omega]$, and $\partial_\ell Y^{(1)} = 0$ for $3 \le \ell \le 6$, while exact verification confirms $Y^{(1)} \in L_4 + \langle\omega\rangle$ at $n=2$.)
+Consequently, $Y^{(k)}$ is a nonzero scalar multiple of the distinguished generator $\by_{k,0}$ of $Y_k \subset \F_{(1^k)} \subset \operatorname{Res}^{W_{2n}}_{H_{2n}}\G_{\underline{(2,1^k)}}$.
+\end{proposition}
+
+\begin{proof}
+Because $P_1$ and $P_2$ represent $s\,\phi_0(\sum_{j=1}^{k+1} x_j \otimes p_{j,k+1})$ and $-s\,\psi_0(q_{k+1})$ respectively, differentiating via the formulas for $\partial_\ell \phi_0$ and $\partial_\ell \psi_0$ in \cite[Sec.~5]{BJ13} yields, for $1 \le \ell \le k+1$:
+\begin{align*}
+  \partial_\ell Y^{(k)}
+  &= s(k+1)\Bigl(J_k(p_{\ell,k+1}) + \sum_{j=1}^{k+1}[x_j, p_{j,k+1} \wedge dx_{\ell+n}]\Bigr)
+   + s\Bigl(\psi_0(p_{\ell,k+1}) + [x_{\ell+n}, - (k+1)a_{k+1}]\Bigr) \\
+  &= s(k+1)\,J_k(p_{\ell,k+1}) + s\,J_k(p_{\ell,k+1}) + s(k+1)\,\alpha_{k,0,\ell+n} \\
+  &= s(k+2)\,J_k(p_{\ell,k+1}),
+\end{align*}
+where we used $\psi_0(p_{\ell,k+1}) = J_k(p_{\ell,k+1})$ (\cite[Lem.~5.5]{BJ13}) and the hook alternating relation $\alpha_{k,0,m} = \sum_{j=1}^{k+1}[x_j, p_{j,k+1} \wedge dx_m] - [x_m, a_{k+1}] \equiv 0 \pmod{L_4}$ (\cite[Lem.~5.3]{BJ13}, which follows because the expression is alternating in $k+2$ generators of a free algebra, cf.\ \cite[Lem.~5.1]{AJ}). For $k+2 \le \ell \le 2n$, $\partial_\ell q_{k+1} = 0$ and only $\pm s(k+1)\alpha_{k,0,\ell\pm n} \equiv 0$ remains.
+
+This agrees with the exact checks in \texttt{scripts/verify\_zero\_float.py} (at $(n,k)=(3,1)$, $\partial_1 Y^{(1)} = -6[x_2,\omega] = 6 J_1(-dx_2)$, $\partial_2 Y^{(1)} = 6[x_1,\omega] = 6 J_1(dx_1)$, and $\partial_\ell Y^{(1)} = 0$ for $3 \le \ell \le 6$) and the independent exact mod-$p$ check at $(n,k)=(4,3)$ ($\partial_1 Y^{(3)} \equiv 20\, J_3(p_{1,4}) \pmod{L_4}$). Since the Arbesfeld-Jordan decomposition $B_3(A_{2n}) \cong \bigoplus_{i=1}^n \G_{\underline{(2,1^{2i-1})}}$ has no translation-singular vectors of even total associative degree $k+3$, the derivative identity uniquely identifies $Y^{(k)}$ up to scalar with $\by_{k,0}$ inside $\F_{(1^k)}$ (cf.\ \cite[Thm.~5.2]{BJ13}).
+\end{proof}
 
 \begin{corollary}[Concrete disproof at $2n = 6$]\label{cor:n3-counterexample}
-For $n = 3$ and $k = 1$, consider the word $w_y := x_1 x_{n+3} x_2 x_3 = x_1 x_6 x_2 x_3$ and its reversal $\mathrm{rev}(w_y) = x_3 x_2 x_6 x_1$. Neither contains an adjacent symplectic pair (Lean theorems \texttt{wy\_no\_adj\_symp} and \texttt{wy\_rev\_no\_adj\_symp}). By Lemma~\ref{lem:pal-ell}, $\ell_y := \ell_{w_y}$ vanishes on $(L_4(A_6) + \langle\omega_6\rangle)_4$, and exact computation in \texttt{scripts/verify\_zero\_float.py} gives
+For $n = 3$ and $k = 1$, let $w_y := x_1 x_{n+3} x_2 x_3 = x_1 x_6 x_2 x_3$ and $\mathrm{rev}(w_y) = x_3 x_2 x_6 x_1$. Neither contains an adjacent symplectic pair (the adjacent differences in $w_y$ are $n+2, n+1, 1$, none equal to $n$). By Lemma~\ref{lem:pal-ell}, $\ell_y := \ell_{w_y}$ vanishes on $(L_4(A_6) + \langle\omega_6\rangle)_4$, and exact expansion in \texttt{scripts/verify\_zero\_float.py} gives
 \[
-  \ell_y(\by_{1,0}) = -2 \neq 0.
+  \ell_y(Y^{(1)}) = -2 \neq 0.
 \]
-Moreover, in weight $(1,1,0)$ and degree $4$ ($48$ words), exact $\QQ$ linear algebra gives $\dim B_3(A_6) = 16$ and $\dim B_3(A'_6) = 15$, so $\ker = 1 = \dim X_1[1]$ and $Y_1/X_1$ survives with exact dimension $1$. This refutes both Conjecture~1.9 and the accompanying remark for $2n = 6$.
+Furthermore, in weight $(1,1,0)$ and total associative degree $4$ ($48$ words), exact sparse Gaussian elimination over $\QQ$ yields $\dim B_3(A_6) = 16$ and $\dim B_3(A'_6) = 15$, so $\ker = 1 = \dim X_1[1]$ and the irreducible factor $Y_1/X_1 \cong X_2$ survives with exact dimension $1$. Since Conjecture~1.9 at $n = 3$ lists only $\F_{(2,1)}$, $U_1$, and $Z_1/X_1 \cong X_0$, this unconditionally refutes the remark after Conjecture~1.9 for $2n = 6$.
 \end{corollary}
 
-\subsection{Universal Homomorphism Proof for All \texorpdfstring{$n \ge 3$}{n >= 3} and Odd \texorpdfstring{$1 \le k \le n-2$}{1 <= k <= n-2}}
+\subsection{Universal Homomorphism Proof for All $n \ge 3$ and Odd $1 \le k \le n-2$}
 
-Let $C := \CC\langle e, f, g\rangle / \langle [f, g]\rangle$, and let $E := \Lambda(z_0, z_1, \dots, z_{k+1})$ be the exterior algebra on $k+2$ odd generators. Form the graded tensor product algebra $B_k := C \otimes E$ (where $C$ is even and each $z_r$ is odd, so $(a \otimes \alpha)(b \otimes \beta) = ab \otimes \alpha\beta$).
+Let $C := \CC\langle e, f, g\rangle / \langle [f, g]\rangle$, and let $E := \Lambda(z_0, z_1, \dots, z_{k+1})$ be the exterior algebra on $k+2$ odd generators. Form the graded tensor product algebra $B_k := C \otimes E$ (with $C$ in even parity and each $z_r$ in odd parity).
 
-For any $n \ge 3$ and any odd $1 \le k \le n-2$, since $k+2 \le n$, we may define an algebra homomorphism $\Theta_k : A_{2n} \to B_k$ by
+For any $n \ge 3$ and any odd $1 \le k \le n-2$, since $k+2 \le n$, define an algebra homomorphism $\Theta_k : A_{2n} \to B_k$ by
 \[
   \Theta_k(x_1) = e z_0, \qquad
   \Theta_k(x_j) = z_{j-1} \;\;(2 \le j \le k+1), \qquad
   \Theta_k(x_{k+2}) = f z_{k+1}, \qquad
   \Theta_k(x_{n+k+2}) = g,
 \]
-and $\Theta_k(x_m) = 0$ for all other $m$. Since $k+2 \le n$, the pair $(x_{k+2}, x_{n+k+2})$ is the only symplectic pair mapped to two nonzero elements, and
+and $\Theta_k(x_m) = 0$ for all other $m$. Since $k+2 \le n$, the only symplectic pair mapped to two nonzero elements is $(x_{k+2}, x_{n+k+2})$, and
 \[
-  \Theta_k(\omega) = \frac{1}{2}[f z_{k+1}, g] = \frac{1}{2}[f, g]\, z_{k+1} = 0.
+  \Theta_k(\omega) = \frac{1}{2}[f z_{k+1}, g] = \frac{1}{2}[f, g]\,z_{k+1} = 0.
 \]
-Hence $\Theta_k$ descends to an algebra homomorphism $\Theta_k : A'_{2n} \to B_k$, and induces a linear map $B_3(A'_{2n}) \to B_3(B_k)$.
+Hence $\Theta_k$ descends to $A'_{2n} \to B_k$ and induces a linear map $B_3(A'_{2n}) \to B_3(B_k)$.
 
-Let $C[1,1,1]$ be the multidegree-$(1,1,1)$ component of $C$. Since $fg = gf$, $C[1,1,1]$ is $4$-dimensional with ordered basis
-\[
-  (efg,\; feg,\; fge,\; gef).
-\]
-Let $Z := z_0 z_1 \cdots z_{k+1} \in E_{k+2}$. Since $k$ is odd, $k+2$ is odd, so $Z \in E^{\mathrm{odd}}$.
+Let $C[1,1,1]$ be the multidegree-$(1,1,1)$ component of $C$. Because $fg = gf$, $C[1,1,1]$ is $4$-dimensional with ordered basis $(efg, feg, fge, gef)$. Let $Z := z_0 z_1 \cdots z_{k+1} \in E_{k+2}$ (odd exterior degree $k+2 \ge 3$).
 
 \begin{lemma}\label{lem:L4-CE}
 We have
 \[
   L_4(B_k) \cap \bigl(C[1,1,1] \otimes E^{\mathrm{odd}}\bigr)
-  = \mathrm{span}\bigl\{[[e, f], g]\bigr\} \otimes E^{\mathrm{odd}},
+  = \mathrm{span}\bigl\{[[e, f], g]\bigr\} \otimes \bigoplus_{\substack{r \ge 3 \\ r\text{ odd}}} E_r,
 \]
-where $[[e, f], g] = efg - feg + fge - gef = (1, -1, 1, -1)$. Consequently, the linear functional $\ell : C[1,1,1] \otimes E^{\mathrm{odd}} \to \CC$ defined on basis elements by $\ell((a, b, c, d)\, \alpha) = a + b$ (the indicator that $e$ precedes $g$) vanishes identically on $L_4(B_k) \cap (C[1,1,1] \otimes E^{\mathrm{odd}})$.
+where $[[e,f],g] = efg - feg + fge - gef = (1, -1, 1, -1)$. Consequently, the linear functional $\ell : C[1,1,1] \otimes E_{k+2} \to \CC$ defined by $\ell((a, b, c, d)\,Z) = a + b$ vanishes identically on $L_4(B_k) \cap (C[1,1,1] \otimes E_{k+2})$.
 \end{lemma}
 
 \begin{proof}
-Because $B_k$ is graded by $C$-multidegree and $E$-degree, $L_4(B_k) \cap (C[1,1,1] \otimes E^{\mathrm{odd}})$ is spanned by $4$-fold commutators $[a_1,[a_2,[a_3,a_4]]]$ and $[[a_1,a_2],[a_3,a_4]]$ of homogeneous elements $a_r = u_r \otimes \alpha_r$ whose $C$-multidegrees sum to $(1,1,1)$ and whose $E$-parities $p_r = |\alpha_r| \bmod 2$ satisfy $p_1+p_2+p_3+p_4 \equiv 1 \pmod{2}$. For any two homogeneous elements,
-\[
-  [u \otimes \alpha,\, v \otimes \beta] = \bigl(uv - (-1)^{|\alpha||\beta|} vu\bigr) \otimes \alpha\beta.
-\]
-(If $\alpha \wedge \beta = 0$ the commutator vanishes automatically; otherwise its $C$-coefficient is strictly determined by the parities $p_r$.) In $C$, $[f, g] = 0$, so:
+Because $B_k$ is graded by $C$-multidegree and $E$-degree, $L_4(B_k) \cap (C[1,1,1] \otimes E^{\mathrm{odd}})$ is spanned by $4$-fold commutators of homogeneous elements $a_t = u_t \otimes \alpha_t$ whose $C$-multidegrees sum to $(1,1,1)$ and whose $E$-parities sum to $1 \pmod{2}$, using $[u \otimes \alpha, v \otimes \beta] = (uv - (-1)^{|\alpha||\beta|} vu) \otimes \alpha\beta$.
+
+Since total $C$-degree is $3$ distributed among $4$ inputs, at least one input has scalar $C$-coefficient. A nonzero commutator involving a scalar $C$-coefficient requires two \emph{odd} exterior factors (giving $2\alpha\beta$).
 \begin{itemize}
-  \item For $a_1, a_2, a_3, a_4$ carrying single letters $e, f, g, 1$: if any inner commutator pairs $f$ and $g$ with even parity sum it gives $0$; if it pairs $f, g$ with odd-odd parities it gives $2fg$ (even parity, commuting with $1$). The only surviving elements are scalar multiples of $[[e,f],g] = efg - feg + fge - gef$ (for instance $[[e z_1, f], [g z_2, z_3]] = 2[[e,f],g] z_1 z_2 z_3$, and note $[f,[e,g]] = -[[e,f],g]$ by Jacobi since $[f,g]=0$).
-  \item If a factor carries a degree-$2$ word $uv$ and another carries $w$, then any commutator with an odd-odd pair produces $2(uv + vu)$ (even) or $0$, leaving only commutators of the remaining letters that yield $0$ because the total parity is odd.
+  \item If there is only $1$ odd input (in particular in $E_1$), an even scalar input is central, while the unique odd scalar input commutes with every remaining even input and every even subbracket. Thus the $E_1$ component is $0$.
+  \item If there are $3$ odd inputs, a nonzero bracket tree has exactly one odd-odd interaction, which must consume the scalar input and yield an even factor $2\alpha\beta$; the remaining two brackets form an ordinary three-letter Lie commutator in $C$ of multidegree $(1,1,1)$. Since $[f, g] = 0$, the Jacobi identity implies that every such commutator is a scalar multiple of $[[e,f],g]$ (note $[f,[e,g]] = -[[e,f],g]$).
 \end{itemize}
-This finite parity-and-partition analysis ($4^3 \cdot 2^3 = 512$ cases, both commutator bracketings) is exhaustively checked in \texttt{scripts/verify\_zero\_float.py}, confirming that every nonzero generator equals $\pm 2(1,-1,1,-1)$. Finally, $\ell(c,-c,c,-c) = c - c = 0$ (Lean theorems \texttt{ellC\_vanishes\_on\_l4Gen} and \texttt{ellC\_vanishes\_on\_span}).
+Conversely, for any odd $r \ge 3$ and any monomial $\alpha\beta\gamma \in E_r$ factored into three odd-degree monomials $\alpha,\beta,\gamma$, we have $[[e\alpha, f], [g\beta, \gamma]] = 2[[e,f],g]\alpha\beta\gamma$. Finally, $\ell((c,-c,c,-c)\,Z) = c - c = 0$. (All $4^3 \cdot 2^3 = 512$ parity-and-partition bracketings are also verified exhaustively in \texttt{scripts/verify\_zero\_float.py}, producing only $\pm 2(1,-1,1,-1)$.)
 \end{proof}
 
 \begin{theorem}\label{thm:yk-nonzero}
-For every $n \ge 3$ and every odd $1 \le k \le n-2$, let $s := 2^{(k+1)/2}$. In the ordered basis $(efg, feg, fge, gef)$ of $C[1,1,1]$, the image of $Y^{(k)} = (k+1) P_1 + P_2$ under $\Theta_k$ satisfies
+For every $n \ge 3$ and every odd $1 \le k \le n-2$, let $s := 2^{(k+1)/2}$. In the ordered basis $(efg, feg, fge, gef)$ of $C[1,1,1]$,
 \begin{align*}
   \Theta_k(P_1) &= s\,\bigl(0,\; -k,\; k-1,\; 1\bigr)\, Z, \\
   \Theta_k(P_2) &= s\,\bigl(-1,\; 1,\; k,\; -k\bigr)\, Z, \\
   \Theta_k(Y^{(k)}) &= s\,\bigl(-[[e,f],g] + k(k+1)\,f[g,e]\bigr)\, Z
                      = s\,\bigl(-1,\; 1 - k(k+1),\; k(k+1) - 1,\; 1\bigr)\, Z.
 \end{align*}
-Consequently,
-\[
-  \ell\bigl(\Theta_k(Y^{(k)})\bigr) = -k(k+1)\, 2^{(k+1)/2} \neq 0,
-\]
-so $\by_{k,0}$ is nonzero in $B_3(A'_{2n})$ and $Y_k/X_k$ occurs as a composition factor of $B_3(A'_{2n})$.
+Consequently, $\ell(\Theta_k(Y^{(k)})) = -k(k+1)\,2^{(k+1)/2} \neq 0$, so $Y^{(k)}$ is nonzero in $B_3(A'_{2n})$.
 \end{theorem}
 
 \begin{proof}
-Write $u_0 = e z_0$, $u_j = z_j$ ($1 \le j \le k$), $u_{k+1} = f z_{k+1}$, and $u_{k+2} = g$. Only $i = k+2$ contributes to the sums defining $P_1$ and $P_2$. Set $s = 2^{(k+1)/2}$ and $s' = 2^{(k-1)/2} = s/2$. For any distinct $a, b \in \{0,\dots,k\}$, at most one of $u_a, u_b$ contains $e$, so $[u_a, u_b] = 2 u_a u_b$. Thus, for any $j \in \{0,\dots,k\}$ with ordered complement $O_j = (0,\dots,\widehat{j},\dots,k)$ of odd length $k$,
+Write $u_0 = e z_0$, $u_j = z_j$ ($1 \le j \le k$), $u_{k+1} = f z_{k+1}$, and $u_{k+2} = g$ (so $u_j = \Theta_k(x_{j+1})$ for $0 \le j \le k+1$, and $u_{k+2} = \Theta_k(x_{n+k+2})$). Only $i = k+2$ contributes to $P_1$ and $P_2$. Set $s' := 2^{(k-1)/2} = s/2$. For any distinct $a, b \in \{0,\dots,k\}$, at most one of $u_a, u_b$ contains $e$, so $[u_a, u_b] = 2 u_a u_b$. For each $j \in \{0,\dots,k\}$, write the ordered complement $(0,\dots,\widehat{j},\dots,k)$ as $(o_1,\dots,o_k)$ and put $z_{O_j} := z_{o_1}\cdots z_{o_k}$ (odd exterior degree $k$). Then
 \[
-  Q_j := u_{o_1} E(o_2,\dots,o_k) = s' u_{o_1}\cdots u_{o_k}
-       = \begin{cases} s' z_{O_0} & \text{if } j = 0, \\ s' e z_{O_j} & \text{if } 1 \le j \le k. \end{cases}
+  Q_j := u_{o_1} E(o_2,\dots,o_k) = s'\, u_{o_1}\cdots u_{o_k}
+       = \begin{cases} s'\, z_{O_0} & \text{if } j = 0, \\ s'\, e z_{O_j} & \text{if } 1 \le j \le k. \end{cases}
 \]
-We evaluate the $j$-th summand of $\Theta_k(P_1)$ with sign $(-1)^{j+1}$ (matching $(-1)^{j_{\mathrm{BJ}}}$ for $j_{\mathrm{BJ}} = j+1$):
+We evaluate the $j$-th summand of $\Theta_k(P_1)$ with sign $(-1)^{j+1}$:
 \begin{itemize}
-  \item For $j = 0$: $[Q_0, g] = 0$, while $[Q_0, f z_{k+1}] = 2 s' f z_{O_0} z_{k+1} = s f z_{O_0} z_{k+1}$ (as $k$ is odd). Since $z_0$ commutes with the even-degree form $z_{O_0} z_{k+1}$, the second term contributes
+  \item For $j = 0$: $[Q_0, g] = 0$, while $[Q_0, f z_{k+1}] = 2s' f z_{O_0} z_{k+1} = s f z_{O_0} z_{k+1}$ (since $k$ is odd). Because $z_0$ commutes with the even-degree product $z_{O_0} z_{k+1}$, the second term gives
   \[
-    -(-1)^1 [g e z_0,\, s f z_{O_0} z_{k+1}] = s(gef - fge) Z = s\, g[e,f]\, Z = s\,(0,0,-1,1)\, Z.
+    -(-1)^1 [g e z_0,\, s f z_{O_0} z_{k+1}] = s(gef - fge) Z = s\,g[e,f]\,Z = s(0,0,-1,1)Z.
   \]
-  \item For each $1 \le j \le k$: $[Q_j, g] = s'[e,g] z_{O_j}$ and $[Q_j, f z_{k+1}] = s'(ef+fe) z_{O_j} z_{k+1}$. Using $z_{k+1} z_j z_{O_j} = z_j z_{O_j} z_{k+1} = (-1)^j Z$ (since $z_{k+1}$ passes $k+1$ even generators and $z_j$ passes $j$ generators), the $j$-th summand equals
+  \item For each $1 \le j \le k$: $[Q_j, g] = s'[e,g] z_{O_j}$ and $[Q_j, f z_{k+1}] = s'(ef+fe) z_{O_j} z_{k+1}$. Using $z_{k+1} z_j z_{O_j} = z_j z_{O_j} z_{k+1} = (-1)^j Z$, the $j$-th summand is
   \begin{multline*}
     (-1)^{j+1}(-1)^j s'\bigl([f,[e,g]] - [g, ef+fe]\bigr) Z
     = -s'\bigl((-1,1,-1,1) - (-1,-1,1,1)\bigr) Z \\
-    = -s'(0, 2, -2, 0) Z = s(0, -1, 1, 0) Z = s\,f[g,e]\, Z
+    = -s'(0,2,-2,0)Z = s(0,-1,1,0)Z = s\,f[g,e]\,Z.
   \end{multline*}
-  (Lean theorem \texttt{theta\_p1\_comm\_identity}).
 \end{itemize}
-Summing over $j = 0$ and the $k$ identical terms $j = 1,\dots,k$ gives $\Theta_k(P_1) = s(0, -k, k-1, 1) Z$.
+Summing over $j = 0$ and the $k$ identical terms $j = 1,\dots,k$ gives $\Theta_k(P_1) = s(0, -k, k-1, 1)Z$.
 
 Next we evaluate the $j$-th summand of $\Theta_k(P_2)$ with sign $(-1)^{j+1}$:
 \begin{itemize}
-  \item For $j = 0$: $u_0 u_{k+1} u_{O_0[:-1]}$ has even exterior degree $k+1$, so it commutes with $u_{O_0[-1]} = z_k$ and gives $0$. Meanwhile, $u_0 u_{k+2} u_{O_0[:-1]} = eg z_0\cdots z_{k-1}$ has odd exterior degree $k$, so $[eg z_0\cdots z_{k-1}, z_k] = 2 eg z_0\cdots z_k$. Thus the $j=0$ summand is
+  \item For $j = 0$: $u_0 u_{k+1} u_{o_1}\cdots u_{o_{k-1}}$ has even exterior degree $k+1$ and commutes with $u_{o_k} = z_k$, giving $0$. Meanwhile, $u_0 u_{k+2} u_{o_1}\cdots u_{o_{k-1}} = eg z_0\cdots z_{k-1}$ has odd exterior degree $k$, so commuting with $z_k$ yields $2 eg z_0\cdots z_k$. Thus the $j=0$ summand is
   \[
-    (-1)^1 \bigl(-[f z_{k+1},\, s eg z_0\cdots z_k]\bigr)
-    = s(feg - efg) Z = s\,[f,e]g\, Z = s(-1, 1, 0, 0) Z,
+    (-1)^1 \bigl(-[f z_{k+1},\, s eg z_0\cdots z_k]\bigr) = s(feg - efg)Z = s(-1,1,0,0)Z,
   \]
   since $z_{k+1}$ passes $k+1$ even generators and $egf = efg$.
-  \item For $k \ge 3$ and $1 \le j \le k$: $O_j[1] = 0$ carries $e$, and $O_j[-1] \neq 0$ carries no $e$. Hence the $b = k+1$ term vanishes (even exterior degree $k+1$ commuting with $z_{O_j[-1]}$), while the $b = k+2$ term gives $s(-1)^j ge z_0\cdots z_k$. With sign $(-1)^{j+1}(-1) = (-1)^j$, the $j$-th summand is
+  \item For $k \ge 3$ and $1 \le j \le k$: $o_1 = 0$ carries $e$ and $o_k \neq 0$ carries no $e$. Hence the $b = k+1$ term vanishes (even exterior degree $k+1$ commuting with $z_{o_k}$), while the $b = k+2$ term gives $s(-1)^j ge z_0\cdots z_k$. With sign $(-1)^{j+1}(-1) = (-1)^j$, the $j$-th summand is
   \[
-    [f z_{k+1},\, s ge z_0\cdots z_k] = s(fge - gef) Z = s\, g[f,e]\, Z = s(0, 0, 1, -1) Z.
+    [f z_{k+1},\, s ge z_0\cdots z_k] = s(fge - gef)Z = s(0,0,1,-1)Z.
   \]
-  \item For the single base case $k = 1, j = 1$: $O_1 = (0)$ so $u_{O_1[-1]} = e z_0$ carries $e$. Direct expansion yields $[g, [z_1 f z_2, e z_0]] - [f z_2, [z_1 g, e z_0]] = 2\bigl((1,-1,1,-1) - (1,-1,-1,1)\bigr) Z = 2(0,0,1,-1) Z = s\, g[f,e]\, Z$.
+  \item For the single case $k = 1, j = 1$ (where $o_1 = 0$, $u_{o_1} = e z_0$, and $s = 2$):
+  \[
+    [g, [z_1 f z_2, e z_0]] - [f z_2, [z_1 g, e z_0]]
+    = \bigl((1,-1,1,-1) - (1,-1,-1,1)\bigr)Z
+    = 2(0,0,1,-1)Z = s(0,0,1,-1)Z.
+  \]
 \end{itemize}
-Summing over $j = 0$ and the $k$ identical terms $j = 1,\dots,k$ gives $\Theta_k(P_2) = s(-1, 1, k, -k) Z$.
+Summing over $j = 0$ and the $k$ identical terms $j = 1,\dots,k$ gives $\Theta_k(P_2) = s(-1, 1, k, -k)Z$.
 
-Combining $(k+1)\Theta_k(P_1) + \Theta_k(P_2)$ gives (Lean theorem \texttt{theta\_yk\_decomp})
+Combining $(k+1)\Theta_k(P_1) + \Theta_k(P_2)$ gives
 \[
-  \Theta_k(Y^{(k)}) = s\bigl(-1,\; 1 - k(k+1),\; k(k+1) - 1,\; 1\bigr) Z
-                    = s\bigl(-[[e,f],g] + k(k+1)\, f[g,e]\bigr) Z.
+  \Theta_k(Y^{(k)}) = s\bigl(-1,\; 1 - k(k+1),\; k(k+1) - 1,\; 1\bigr)Z
+                    = s\bigl(-[[e,f],g] + k(k+1)\,f[g,e]\bigr)Z.
 \]
-Applying $\ell$ and using Lemma~\ref{lem:L4-CE} yields $\ell(\Theta_k(Y^{(k)})) = -k(k+1) 2^{(k+1)/2} \neq 0$ for all $k \ge 1$ (Lean theorems \texttt{ellC\_theta\_yk} and \texttt{ellC\_theta\_yk\_ne\_zero}). Thus $Y^{(k)} \notin L_4(A_{2n}) + \langle\omega\rangle$, so $\by_{k,0}$ is nonzero in $B_3(A'_{2n})$.
+By Lemma~\ref{lem:L4-CE}, $\ell(\Theta_k(Y^{(k)})) = -k(k+1)\,2^{(k+1)/2} \neq 0$ for every $k \ge 1$. Hence $Y^{(k)} \notin L_4(A_{2n}) + \langle\omega\rangle$.
 \end{proof}
 
-Table~\ref{tab:theta-yk} records the exact evaluations verified independently in \texttt{scripts/verify\_zero\_float.py} and \texttt{scripts/hp\_check.py} for $k = 1, 3, 5, 7$.
+Table~\ref{tab:theta-yk} records exact evaluations verified independently in \texttt{scripts/verify\_zero\_float.py} and \texttt{scripts/hp\_check.py} for $k = 1, 3, 5, 7$.
 
 \begin{table}[ht]
 \centering
@@ -519,53 +615,17 @@ $k$ & $s$ & $\Theta_k(P_1)/s$ & $\Theta_k(P_2)/s$ & $\Theta_k(Y^{(k)})/s$ & $\el
 \end{tabular}
 \end{table}
 
-\section{Lattice Elimination, Multiplicity One, and Dimension Checks}\label{sec:synthesis}
+\section{Exact Dimension Table and Conditional Classification}\label{sec:dims}
 
-\begin{lemma}[Submodule lattice elimination]\label{lem:lattice}
-For $1 \le k \le n-1$, let $\pi_k : \F_{(1^k)} \to B_3(A'_{2n})$ be the restriction of the quotient map to the $\F_{(1^k)}$ summand, and suppose $X_k \subseteq \ker(\pi_k)$ (Proposition~\ref{prop:xk-zero}). From the complete lattice of submodules of $\F_{(1^k)}$ (\cite[Thm.~2.5]{BJ13}):
-\begin{enumerate}
-  \item If $k = 1, n = 2$ and $\bz_{1,0} \notin \ker(\pi_1)$, then $\ker(\pi_1) \in \{X_1, Y_1\}$. (Lean: \texttt{lattice\_k1\_n2}.)
-  \item If $k = 1, n \ge 3$ and $\by_{1,0}, \bz_{1,0} \notin \ker(\pi_1)$, then $\ker(\pi_1) = X_1$ uniquely. (Lean: \texttt{lattice\_k1\_n\_ge\_3}.)
-  \item If $3 \le k \le n-2$ is odd ($n \ge 5$), $\by_{k,0} \notin \ker(\pi_k)$, and $\bz_{k,0} \in \ker(\pi_k)$, then $\ker(\pi_k) = Z_k$ uniquely. (Lean: \texttt{lattice\_odd\_3\_to\_n\_minus\_2}.)
-  \item If $n \ge 4$ is even, $k = n-1$, and $\by_{n-1,0}, \bz_{n-1,0} \in \ker(\pi_{n-1})$, then $\ker(\pi_{n-1}) \in \{T_{n-1}, \F_{(1^{n-1})}\}$. (Lean: \texttt{lattice\_even\_n\_ge\_4}.)
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Since $X_k \subseteq \ker(\pi_k)$, the only possible values of $\ker(\pi_k)$ are $\{X_k, Y_k, Z_k, T_k, \F_{(1^k)}\}$. Because $\by_{k,0}$ generates $Y_k$ and $\bz_{k,0}$ generates $Z_k$, we have $\by_{k,0} \in \ker(\pi_k) \iff Y_k \subseteq \ker(\pi_k)$ and $\bz_{k,0} \in \ker(\pi_k) \iff Z_k \subseteq \ker(\pi_k)$. Checking each of the five candidates immediately yields (1)-(4).
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Combine the upper bound from Section~\ref{sec:upper-bound} with Propositions~\ref{prop:xk-zero}, \ref{prop:ynm1-zero}, \ref{prop:v-nonzero}, Theorems~\ref{thm:zk-zero}, \ref{thm:z1-nonzero}, \ref{thm:yk-nonzero}, and Lemma~\ref{lem:lattice}:
-\begin{itemize}
-  \item Every $\F_{(2,1^k)}$ (odd $1 \le k \le n-1$) survives (Proposition~\ref{prop:v-nonzero}).
-  \item At $k = 1, n = 2$: $\by_{1,0} \in \ker(\pi_1)$ (Proposition~\ref{prop:ynm1-zero}) and $\bz_{1,0} \notin \ker(\pi_1)$ (Theorem~\ref{thm:z1-nonzero}) give $\ker(\pi_1) = Y_1$, so $\operatorname{im}(\pi_1) \cong \F_{(1)}/Y_1$ has composition factors $Z_1/X_1$ and $\F_{(1)}/T_1$.
-  \item At $k = 1, n \ge 3$: $\by_{1,0} \notin \ker(\pi_1)$ (Theorem~\ref{thm:yk-nonzero}) and $\bz_{1,0} \notin \ker(\pi_1)$ (Theorem~\ref{thm:z1-nonzero}) give $\ker(\pi_1) = X_1$, so $\operatorname{im}(\pi_1) \cong \F_{(1)}/X_1$ has composition factors $Y_1/X_1$, $Z_1/X_1$, and $\F_{(1)}/T_1$.
-  \item At odd $3 \le k \le n-2$ ($n \ge 5$): $\by_{k,0} \notin \ker(\pi_k)$ (Theorem~\ref{thm:yk-nonzero}) and $\bz_{k,0} \in \ker(\pi_k)$ (Theorem~\ref{thm:zk-zero}) give $\ker(\pi_k) = Z_k$, so $\operatorname{im}(\pi_k) \cong \F_{(1^k)}/Z_k$ has composition factors $Y_k/X_k$ and $\F_{(1^k)}/T_k$.
-  \item At even $n \ge 4$, $k = n-1$: $\by_{n-1,0} \in \ker(\pi_{n-1})$ (Proposition~\ref{prop:ynm1-zero}) and $\bz_{n-1,0} \in \ker(\pi_{n-1})$ (Theorem~\ref{thm:zk-zero}) give $\ker(\pi_{n-1}) \in \{T_{n-1}, \F_{(1^{n-1})}\}$, so $\operatorname{im}(\pi_{n-1})$ is either $\F_{(1^{n-1})}/T_{n-1}$ or $0$.
-  \item At odd $n \ge 3$, $k = n$: $\F_{(1^n)}$ vanishes completely (Proposition~\ref{prop:xk-zero} and Theorem~\ref{thm:zk-zero}(2)).
-\end{itemize}
-Finally, every surviving composition factor has exact multiplicity $1$ because the surviving factors are pairwise non-isomorphic as $H_{2n}$-modules: their unique lowest $\spn$-isotypic types (given by the common kernel of $H_{2n}^{-1} = \mathrm{span}\{\partial_1,\dots,\partial_{2n}\}$, an $H_{2n}$-module invariant) fall into four mutually disjoint families:
-\begin{align*}
-  &(2,1^k) \text{ ($k$ odd)}, \qquad
-  (1^k) \text{ ($k$ odd, from $\F_{(1^k)}/T_k$)}, \\
-  &(1^{k+1}) \text{ ($k+1$ even, from $Y_k/X_k \cong X_{k+1}$)}, \qquad
-  (0) \text{ (from $Z_1/X_1 \cong X_0$)}.
-\end{align*}
-(Note that $Z_k/X_k$ for odd $k \ge 3$, which would share the type $(1^{k-1})$ with $Y_{k-2}/X_{k-2}$, has already been eliminated.)
-\end{proof}
-
-\subsection{Exact Dimension and Character Parity Table}
-
-Table~\ref{tab:dims} compares computed dimensions of $B_3(A_{2n})$ and $B_3(A'_{2n})$ across $14$ multidegree-summed $\spn$-weight sectors against the exact character-table predictions from \cite[Thm.~1.8]{AJ}. Sectors marked \texttt{Q} are computed by exact sparse Gaussian elimination over $\QQ$ (\texttt{fractions.Fraction}); the three largest degree-$6$ sectors marked \texttt{P2} are computed modulo the two primes $10^9+7$ and $10^9+9$ (agreeing identically and matching the exact character dimension of $B_3(A_{2n})$ with difference $0$).
+Table~\ref{tab:dims} compares computed dimensions of $B_3(A_{2n})$ and $B_3(A'_{2n})$ across $14$ $\spn$-weight sectors against the exact character-table prediction for $B_3(A_{2n})$ from \cite[Thm.~1.8]{AJ}. Nine rows marked \texttt{Q} are computed by exact sparse Gaussian elimination over $\QQ$ (\texttt{fractions.Fraction}). Five larger rows marked \texttt{P2} (one of degree $5$ and four of degree $6$) are computed using exact integer arithmetic modulo the two primes $10^9+7$ and $10^9+9$. Because $\operatorname{rank}_{\FF_p}(M) \le \operatorname{rank}_{\QQ}(M)$ for any integer matrix $M$, two-prime modular agreement is corroborating evidence consistent with the exact character dimension of $B_3(A_{2n})$, not by itself a standalone certificate of the $\QQ$-rank.
 
 \begin{table}[ht]
 \centering
-\caption{Exact dimension checks for $B_3(A_{2n})$ and $B_3(A'_{2n})$ in \texttt{scripts/verify\_zero\_float.py} (all sectors have $\dim B_3(A_{2n}) - \mathrm{pred} = 0$).}
+\caption{Dimension checks for $B_3(A_{2n})$ and $B_3(A'_{2n})$ (all $14$ rows match the exact character dimension of $B_3(A_{2n})$ with $\mathrm{DIFF}=0$; \texttt{Q}: exact $\QQ$, \texttt{P2}: exact mod $10^9+7$ and $10^9+9$).}
 \label{tab:dims}
 \begin{tabular}{@{}rrlrrrrl@{}}
 \toprule
-$n$ & deg & $\spn$-weight & words & $B_3(A_{2n})$ & $B_3(A'_{2n})$ & ker & Arith.\ / Surviving check \\
+$n$ & deg & $\spn$-weight & words & $B_3(A_{2n})$ & $B_3(A'_{2n})$ & ker & Arith.\ / Interpretation \\
 \midrule
 2 & 4 & $(2,0)$ & 16 & 5 & 4 & 1 & Q: $X_1$ killed \\
 2 & 4 & $(1,1)$ & 24 & 8 & 6 & 2 & Q: $X_1 + Y_1/X_1$ killed \\
@@ -585,44 +645,46 @@ $n$ & deg & $\spn$-weight & words & $B_3(A_{2n})$ & $B_3(A'_{2n})$ & ker & Arith
 \end{tabular}
 \end{table}
 
+\begin{remark}[Conditional lattice deduction for Table~\ref{tab:compare}]
+Assuming the vanishing of all $s \ge 1$ source summands (including $\F_{(1^n)}$ for odd $n \ge 3$) and the identifications of $\by_{n-1,0}$ (even $n$) and $\bz_{k,0}$ (odd $3 \le k \le n-1$) from \cite[Sec.~5]{BJ13}, the submodule lattice of $\F_{(1^k)}$ (\cite[Thm.~2.5]{BJ13}) together with Propositions~\ref{prop:xk-zero}, \ref{prop:ynm1-zero}, \ref{prop:v-nonzero} and Theorems~\ref{thm:zk-zero}, \ref{thm:z1-nonzero}, \ref{thm:yk-nonzero} forces the kernel of $\pi_k : \F_{(1^k)} \to B_3(A'_{2n})$ to be: $Y_1$ at $(n,k)=(2,1)$; $X_1$ at $k=1, n \ge 3$; $Z_k$ at odd $3 \le k \le n-2$ ($n \ge 5$); and either $T_{n-1}$ or $\F_{(1^{n-1})}$ at even $n \ge 4, k=n-1$. Since the resulting surviving factors have pairwise disjoint lowest $\spn$-types ($(2,1^k)$ for odd $k$, $(1^k)$ for odd $k$ from $U_k$, $(1^{k+1})$ for even $k+1$ from $Y_k/X_k \cong X_{k+1}$, and $(0)$ from $Z_1/X_1 \cong X_0$), each surviving factor has multiplicity $1$, yielding Table~\ref{tab:compare}.
+\end{remark}
+
 \section{Conclusion}
 
-Bond and Jordan's Conjecture~1.9 \cite{BJ13} holds for $n = 2$ ($2n = 4$) and fails for every $n \ge 3$ (including $2n = 6$, refuting the remark after Conjecture~1.9) for two independent reasons: the omitted factors $Y_k/X_k$ survive for all $n \ge 3$ and all odd $1 \le k \le n-2$, while the conjectured factors $Z_k/X_k$ vanish for all $n \ge 4$ and all odd $3 \le k \le n-1$. This completely resolves the Jordan-H\"older series of $B_3(A'_{2n})$ for $n = 2$, $n = 3$, and all odd $n \ge 5$, and leaves only the single boundary factor $\F_{(1^{n-1})}/T_{n-1}$ open for even $n \ge 4$.
+We have disproved Bond and Jordan's assertion that the distinguished $Y_k$-vectors are divisible by $\omega$ for every $n \ge 3$ and every odd $1 \le k \le n-2$, refuted the remark claiming Conjecture~1.9 was a theorem for $2n = 6$ (via both $\ell_y(Y^{(1)}) = -2$ and exact $\QQ$ dimensions $\dim B_3(A_6)=16$, $\dim B_3(A'_6)=15$), corrected the primitive sign of $\hz_k$ and the length-$2$ assertion for $\F_{(1^n)}$, and established the exact comparison with Conjecture~1.9 up to $H_{2n}$-module isomorphism (Table~\ref{tab:compare}). A fully self-contained proof eliminating all higher-$s$ source summands (including $\F_{(1^n)}$ for odd $n \ge 3$) and resolving the boundary factor $U_{n-1}$ for even $n \ge 4$ remain natural targets for follow-up work.
 
 \appendix
 \section{Verification and Reproducibility Guide (Read-Only Referee)}\label{app:verify}
 
-All computational artifacts reside in the public MIT-licensed companion repository \texttt{bond-jordan-symplectic-b3} (with LF-normalized \texttt{SHA256SUMS}). Every script is deterministic and contains no floating-point literals, types, or operations in \texttt{scripts/verify\_zero\_float.py} (enforced by AST audit in \texttt{tests/test\_bond\_jordan.py}).
+All scripts and manifests are hosted in the public MIT-licensed repository \texttt{bond-jordan-symplectic-b3} with LF-normalized \texttt{SHA256SUMS}.
 
 \begin{enumerate}
-  \item \textbf{Zero-float exact suite:} \texttt{python scripts/verify\_zero\_float.py} regenerates \texttt{results/verification\_manifest.json}, checking symplectic branching ($n=2,3,4,5$), exhaustive parity splits of $L_4(C \otimes E) \cap (C[1,1,1] \otimes E^{\mathrm{odd}})$, exact $\Theta_k(P_1)$, $\Theta_k(P_2)$, and $\Theta_k(Y^{(k)})$ evaluations ($k=1,3,5,7$), exact two-term functionals $\ell_y(\by_{1,0})=-2$ and $\ell_z(\bz_{1,0})=-4$ (plus vanishing on all $L_4$ and $\langle\omega\rangle$ generators), exact differential-form identities for $(k-1)\hz_k$ and all $2n$ derivatives at $(n,k)\in\{(3,3),(4,3),(5,3),(6,3),(6,5)\}$, exact Fedosov vanishing of $\by_{n-1,0}$ ($n=2,4,6$), the two-prime check of $2\,\partial_3([w_3,\omega]) \equiv 4\,\phi_0(1 \otimes a_2 \wedge dx_6) \pmod{L_4}$ in $A_6$ (in $0$-based code indices, $\partial_2$ and $dx_5$), and the first $11$ sectors of Table~\ref{tab:dims}.
-  \item \textbf{Large degree-$6$ sectors:} \texttt{python scripts/verify\_large\_sectors.py} verifies the three largest degree-$6$ rows of Table~\ref{tab:dims} using exact \texttt{int64} arithmetic modulo $10^9+7$ and $10^9+9$, writing \texttt{results/large\_sectors\_manifest.json}.
-  \item \textbf{Redundant interval check:} \texttt{python scripts/hp\_check.py} re-checks key ratios, nonvanishing bounds, and dimension identities in 50-digit \texttt{mpmath.iv} arithmetic, writing \texttt{results/hp\_check\_manifest.json}.
-  \item \textbf{Unit tests and LaTeX parity:} \texttt{pytest -W error} verifies AST zero-float hygiene, manifest completeness, Lean source hygiene, and branching invariants; \texttt{python scripts/check\_tex\_parity.py} parses the cells of Tables~\ref{tab:theta-yk} and~\ref{tab:dims} directly against \texttt{results/verification\_manifest.json}.
-  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization:} In \texttt{lean/}, \texttt{lake build BondJordanB3 AuditAxioms} compiles with \texttt{warningAsError=true} and no Mathlib dependency, followed by \texttt{lake env leanchecker --fresh BondJordanB3}. All $20$ audited theorems depend only on subsets of $\{\mathtt{propext}, \mathtt{Quot.sound}\}$ (zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, zero \texttt{ofReduceBool}):
+  \item \textbf{Zero-float suite:} \texttt{scripts/verify\_zero\_float.py} (AST-audited for zero float/complex literals, names, or division operators) writes \texttt{results/verification\_manifest.json}, checking symplectic branching ($n=2,3,4,5$), all $512$ parity/partition bracketings for $L_4(C \otimes E) \cap (C[1,1,1] \otimes E^{\mathrm{odd}})$, exact $\Theta_k$ evaluations ($k=1,3,5,7$), exact functionals $\ell_y(Y^{(1)})=-2$ and $\ell_z(\bz_{1,0}^{\mathrm{lift}})=-4$ (with vanishing on all $L_4$ and $\langle\omega\rangle$ generators), exact derivatives $\partial_\ell Y^{(1)}$ and $\partial_\ell \bz_{1,0}^{\mathrm{lift}}$, exact primitive $\hz_k$ identities for $(n,k) \in \{(3,3),(4,3),(5,3),(5,5),(6,3),(6,5),(8,7)\}$, canonical Euler-primitive Fedosov sums ($n=2,4,6$), the $(n,k)=(3,3)$ two-prime scaling check, and the first $11$ rows of Table~\ref{tab:dims} ($9$ exact $\QQ$, $2$ two-prime mod $p_1, p_2$).
+  \item \textbf{Large degree-$6$ sectors:} \texttt{scripts/verify\_large\_sectors.py} computes the last $3$ rows of Table~\ref{tab:dims} using exact \texttt{int64} arithmetic modulo $10^9+7$ and $10^9+9$, writing \texttt{results/large\_sectors\_manifest.json}.
+  \item \textbf{Interval cross-check and tests:} \texttt{scripts/hp\_check.py} cross-checks key ratios, bounds, and identities in 50-digit \texttt{mpmath.iv} arithmetic; \texttt{pytest -W error} checks AST hygiene, manifest completeness, and Lean source hygiene; \texttt{scripts/check\_tex\_parity.py} parses Tables~\ref{tab:theta-yk} and~\ref{tab:dims} directly against the manifests.
+  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 (subsidiary identities only):} In \texttt{lean/}, \texttt{lake build} (\texttt{warningAsError=true}, no Mathlib) and \texttt{lake env leanchecker --fresh BondJordanB3} verify $21$ subsidiary theorems with axioms contained in $\{\mathtt{propext}, \mathtt{Quot.sound}\}$:
   \begin{itemize}
-    \item Associative ring Jacobi: \texttt{jacobi\_assoc}, \texttt{symp\_jacobi\_sum};
+    \item Associative Jacobi: \texttt{jacobi\_assoc}, \texttt{symp\_jacobi\_sum};
     \item Degree-$4$ word reversal: \texttt{palEll\_rev\_anti}, \texttt{palEll\_l4Right}, \texttt{palEll\_l4Pair};
-    \item Non-adjacency for $\langle\omega\rangle$: \texttt{wy\_no\_adj\_symp}, \texttt{wy\_rev\_no\_adj\_symp}, \texttt{wz\_no\_adj\_symp}, \texttt{wz\_rev\_no\_adj\_symp};
-    \item $C[1,1,1]$ and $\Theta_k$ identities: \texttt{ellC\_vanishes\_on\_l4Gen}, \texttt{ellC\_vanishes\_on\_span}, \texttt{theta\_p1\_comm\_identity}, \texttt{theta\_yk\_decomp}, \texttt{ellC\_theta\_yk}, \texttt{ellC\_theta\_yk\_ne\_zero};
-    \item Differential-form coefficient cancellation: \texttt{zk\_coeff\_cancellation};
-    \item Submodule lattice elimination: \texttt{lattice\_k1\_n2}, \texttt{lattice\_k1\_n\_ge\_3}, \texttt{lattice\_odd\_3\_to\_n\_minus\_2}, \texttt{lattice\_even\_n\_ge\_4}.
+    \item Symplectic non-adjacency: \texttt{wy\_no\_adj\_symp}, \texttt{wy\_rev\_no\_adj\_symp}, \texttt{wz\_no\_adj\_symp}, \texttt{wz\_rev\_no\_adj\_symp};
+    \item $C[1,1,1]$ / $\Theta_k$ algebra: \texttt{ellC\_vanishes\_on\_l4Gen}, \texttt{ellC\_vanishes\_on\_span}, \texttt{theta\_p1\_comm\_identity}, \texttt{theta\_yk\_decomp}, \texttt{ellC\_theta\_yk}, \texttt{ellC\_theta\_yk\_ne\_zero};
+    \item Coefficient identities: \texttt{zk\_coeff\_cancellation}, \texttt{zk\_prim\_coeff\_identity};
+    \item Finite lattice elimination: \texttt{lattice\_k1\_n2}, \texttt{lattice\_k1\_n\_ge\_3}, \texttt{lattice\_odd\_3\_to\_n\_minus\_2}, \texttt{lattice\_even\_n\_ge\_4}.
   \end{itemize}
-  Note honestly that Lean does \emph{not} formalize the full representation theory of $H_{2n}$, the Feigin-Shoikhet isomorphism, or the Arbesfeld-Jordan theorem; those classical results are cited as external theorems.
 \end{enumerate}
 
 \begin{thebibliography}{10}
 \bibitem{AJ}
-N.~Arbesfeld and D.~Jordan, \emph{New results on the lower central series quotients of a free associative algebra}, J. Algebra \textbf{323} (2010), no.~6, 1813-1825, arXiv:0902.4899.
+N.~Arbesfeld and D.~Jordan, \emph{New results on the lower central series quotients of a free associative algebra}, J.\ Algebra \textbf{323} (2010), no.~6, 1813-1825, arXiv:0902.4899.
 
 \bibitem{BJ13}
-B.~Bond and D.~Jordan, \emph{The lower central series of the symplectic quotient of a free associative algebra}, J. Pure Appl. Algebra \textbf{217} (2013), no.~4, 689-699, arXiv:1111.2316.
+B.~Bond and D.~Jordan, \emph{The lower central series of the symplectic quotient of a free associative algebra}, J.\ Pure Appl.\ Algebra \textbf{217} (2013), no.~4, 689-699, arXiv:1111.2316.
 
 \bibitem{FS}
-B.~Feigin and B.~Shoikhet, \emph{On $[A,A]/[A,[A,A]]$ and on a $W_n$-action on the consecutive commutators of free associative algebras}, Math. Res. Lett. \textbf{14} (2007), no.~5, 781-795.
+B.~Feigin and B.~Shoikhet, \emph{On $[A,A]/[A,[A,A]]$ and on a $W_n$-action on the consecutive commutators of free associative algebras}, Math.\ Res.\ Lett.\ \textbf{14} (2007), no.~5, 781-795.
 
 \bibitem{R75}
-A.~N.~Rudakov, \emph{Irreducible representations of infinite-dimensional Lie algebras of types $S$ and $H$}, Math. USSR Izv. \textbf{9} (1975), no.~3, 465-480.
+A.~N.~Rudakov, \emph{Irreducible representations of infinite-dimensional Lie algebras of types $S$ and $H$}, Math.\ USSR Izv.\ \textbf{9} (1975), no.~3, 465-480.
 \end{thebibliography}
 
 \end{document}

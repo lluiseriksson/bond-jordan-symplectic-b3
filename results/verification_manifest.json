@@ -74,58 +74,91 @@
   "differential_identities": {
     "y_n_minus_1_fedosov": [
       {
+        "euler_primitive": true,
         "fedosov_sum_zero": true,
         "n": 2
       },
       {
+        "euler_primitive": true,
         "fedosov_sum_zero": true,
         "n": 4
       },
       {
+        "euler_primitive": true,
         "fedosov_sum_zero": true,
         "n": 6
       }
     ],
     "z_k_identities": [
       {
-        "coeff_d_eta": -4,
-        "coeff_omega_qk": -2,
+        "coeff_d_eta": 4,
+        "coeff_omega_qk": 6,
+        "d_coeff_omega_ak": 6,
         "derivatives_verified": 6,
         "exact_match": true,
         "k": 3,
-        "n": 3
+        "n": 3,
+        "primitive": true
       },
       {
-        "coeff_d_eta": -6,
-        "coeff_omega_qk": -4,
+        "coeff_d_eta": 6,
+        "coeff_omega_qk": 8,
+        "d_coeff_omega_ak": 8,
         "derivatives_verified": 8,
         "exact_match": true,
         "k": 3,
-        "n": 4
+        "n": 4,
+        "primitive": true
       },
       {
-        "coeff_d_eta": -8,
-        "coeff_omega_qk": -6,
+        "coeff_d_eta": 8,
+        "coeff_omega_qk": 10,
+        "d_coeff_omega_ak": 10,
         "derivatives_verified": 10,
         "exact_match": true,
         "k": 3,
-        "n": 5
+        "n": 5,
+        "primitive": true
       },
       {
-        "coeff_d_eta": -10,
-        "coeff_omega_qk": -8,
+        "coeff_d_eta": 4,
+        "coeff_omega_qk": 8,
+        "d_coeff_omega_ak": 8,
+        "derivatives_verified": 10,
+        "exact_match": true,
+        "k": 5,
+        "n": 5,
+        "primitive": true
+      },
+      {
+        "coeff_d_eta": 10,
+        "coeff_omega_qk": 12,
+        "d_coeff_omega_ak": 12,
         "derivatives_verified": 12,
         "exact_match": true,
         "k": 3,
-        "n": 6
+        "n": 6,
+        "primitive": true
       },
       {
-        "coeff_d_eta": -6,
-        "coeff_omega_qk": -2,
+        "coeff_d_eta": 6,
+        "coeff_omega_qk": 10,
+        "d_coeff_omega_ak": 10,
         "derivatives_verified": 12,
         "exact_match": true,
         "k": 5,
-        "n": 6
+        "n": 6,
+        "primitive": true
+      },
+      {
+        "coeff_d_eta": 6,
+        "coeff_omega_qk": 12,
+        "d_coeff_omega_ak": 12,
+        "derivatives_verified": 16,
+        "exact_match": true,
+        "k": 7,
+        "n": 8,
+        "primitive": true
       }
     ]
   },
@@ -461,9 +494,12 @@
   "z30_full_A6_check": {
     "k": 3,
     "n": 3,
-    "partial2_w3_om_matches_2_phi_a2_dx5_mod_L4_2primes": true,
+    "om2_equals_2_omega_BJ": true,
+    "partial2_w3_om2_eq_2_phi_lift4_mod_L4_2primes": true,
     "phi_a2_dx5_in_L4_plus_omega_2primes": true,
     "phi_a2_dx5_nonzero_mod_L4": true,
-    "sector_words": 180
+    "phi_lift4_scale": 4,
+    "sector_words": 180,
+    "w3_lifts_4_eta3": true
   }
 }

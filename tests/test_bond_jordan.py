@@ -53,7 +53,7 @@ def test_verification_manifest_complete():
     z30 = manifest["z30_full_A6_check"]
     assert z30["phi_a2_dx5_nonzero_mod_L4"] is True
     assert z30["phi_a2_dx5_in_L4_plus_omega_2primes"] is True
-    assert z30["partial2_w3_om_matches_2_phi_a2_dx5_mod_L4_2primes"] is True
+    assert z30["partial2_w3_om2_eq_2_phi_lift4_mod_L4_2primes"] is True
     dims = manifest["dimension_table"]
     assert len(dims) == 11
     for row in dims:

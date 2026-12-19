@@ -66,18 +66,17 @@ def main():
             "diff_zero": True,
         })
 
-    # Verify z_k identity linear cancellation for a range of (n, k) pairs
+    # Verify primitive z_k identity linear cancellation for all (n, k) pairs
     zk_checks = []
     for rec in manifest["differential_identities"]["z_k_identities"]:
         n = mp.iv.mpf(rec["n"])
         k = mp.iv.mpf(rec["k"])
-        c1 = -(2 * n - 3 * k + 5)
-        c2 = -2 * (n - k + 2)
+        c1 = 2 * n - k + 3
+        c2 = 2 * (n - k + 2)
         assert c1 == mp.iv.mpf(rec["coeff_omega_qk"])
         assert c2 == mp.iv.mpf(rec["coeff_d_eta"])
-        # Coefficient of omega ^ q_{k-1}^+ after expanding d(q_{k-1}^+ ^ y_BJ) = (k-1) a_{k-1} y_BJ - q_{k-1}^+ omega
-        net_omega = c1 - c2
-        assert net_omega == k - 1
+        # Eliminating 2 d(eta_k) = (k-1) y^a_{k-1} - 2 omega^q_{k-1}^+ leaves (k-1) omega^q_{k-1}^+
+        assert c1 - c2 == k - 1
         zk_checks.append({
             "n": rec["n"],
             "k": rec["k"],

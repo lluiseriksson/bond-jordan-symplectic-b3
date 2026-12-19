@@ -16,6 +16,7 @@ import BondJordanB3
 #print axioms BondJordanB3.ellC_theta_yk
 #print axioms BondJordanB3.ellC_theta_yk_ne_zero
 #print axioms BondJordanB3.zk_coeff_cancellation
+#print axioms BondJordanB3.zk_prim_coeff_identity
 #print axioms BondJordanB3.lattice_k1_n2
 #print axioms BondJordanB3.lattice_k1_n_ge_3
 #print axioms BondJordanB3.lattice_odd_3_to_n_minus_2

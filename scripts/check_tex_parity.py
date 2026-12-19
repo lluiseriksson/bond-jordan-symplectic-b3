@@ -93,8 +93,8 @@ def main():
         assert dim_a_tex - dim_ap_tex == ker_tex
 
     # 4. Check key scalars in text
-    assert f"\\ell_y(\\by_{{1,0}}) = {manifest['two_term_functionals']['y10_n3_ell_value']}" in tex
-    assert f"\\ell_z(\\bz_{{1,0}}) = {manifest['two_term_functionals']['z10_n2_ell_value']}" in tex
+    assert f"\\ell_y(Y^{{(1)}}) = {manifest['two_term_functionals']['y10_n3_ell_value']}" in tex
+    assert f"\\ell_z(\\bz_{{1,0}}^{{\\mathrm{{lift}}}}) = {manifest['two_term_functionals']['z10_n2_ell_value']}" in tex
     assert "\\text{axiom-free}" not in tex.lower()
     assert "axiom-free" not in tex.lower()
     assert "completely self-contained analytical proof" not in tex.lower()

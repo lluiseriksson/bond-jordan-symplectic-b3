@@ -694,6 +694,14 @@ def verify_two_term_functionals():
     val_z = ell_z({idx_z[w]: c for w, c in z10.items() if w in idx_z})
     assert val_z == -4
 
+    # Verify exact partial_l(z10_lift) = -3 [x_{l+n}, 2*omega_BJ] = -6 [x_{l+n}, omega_BJ] (l=1,2)
+    # and +6 [x_{l-n}, omega_BJ] (l=3,4) in A_4 (in degree 3, L_4 = 0!).
+    om2 = omega_elem(2)
+    assert alg_partial(z10, 0) == alg_add({}, alg_comm({(2,): 1}, om2), -3)
+    assert alg_partial(z10, 1) == alg_add({}, alg_comm({(3,): 1}, om2), -3)
+    assert alg_partial(z10, 2) == alg_add({}, alg_comm({(0,): 1}, om2), 3)
+    assert alg_partial(z10, 3) == alg_add({}, alg_comm({(1,): 1}, om2), 3)
+
     # Verify exact y_{1,0} IN <omega> + L_4 for n=2 (deg=4, wt=(1,1))!
     mds_y2 = [(2, 1, 1, 0), (1, 2, 0, 1)]
     _, idx_y2, _, l4_y2, om_y2 = make_l3_l4_om_rows(2, mds_y2)
@@ -763,9 +771,23 @@ def ext_partial(a, i):
     return {k: v for k, v in res.items() if v != 0}
 
 
+def ext_ipi(a, n):
+    res = {}
+    for (x, m), c in a.items():
+        for i in range(n):
+            if ((m >> i) & 1) and ((m >> (i + n)) & 1):
+                p1 = (m & ((1 << i) - 1)).bit_count()
+                m1 = m ^ (1 << i)
+                p2 = (m1 & ((1 << (i + n)) - 1)).bit_count()
+                m2 = m1 ^ (1 << (i + n))
+                sgn = -1 if ((p1 + p2) & 1) else 1
+                res[(x, m2)] = res.get((x, m2), 0) + c * sgn
+    return {k: v for k, v in res.items() if v != 0}
+
+
 def verify_differential_identities():
     z_checks = []
-    for n, k in ((3, 3), (4, 3), (5, 3), (6, 3), (6, 5)):
+    for n, k in ((3, 3), (4, 3), (5, 3), (5, 5), (6, 3), (6, 5), (8, 7)):
         nv = 2 * n
 
         def Xf(i):
@@ -803,46 +825,51 @@ def verify_differential_identities():
             y_2 = alg_add(y_2, ext_mul(Xf(i + n), DXf(i), nv), -1)
 
         qk = q_m_pos(k - 1)
-        assert ext_d(qk, nv) == alg_add({}, a_m(k - 1), k - 1)
+        ak = a_m(k - 1)
+        assert ext_d(qk, nv) == alg_add({}, ak, k - 1)
         d_2eta = ext_d(ext_mul(qk, y_2, nv), nv)
-        combo = alg_add(
-            alg_add({}, ext_mul(om, qk, nv), 2 * n - 3 * k + 5),
+        # True primitive generator: z_k = omega ^ q_{k-1}^+ + (n - k + 2) * y ^ a_{k-1}
+        z_prim = alg_add(ext_mul(om, qk, nv), ext_mul(y_2, ak, nv), n - k + 2)
+        assert ext_ipi(z_prim, n) == {}
+        assert ext_d(z_prim, nv) == alg_add({}, ext_mul(om, ak, nv), 2 * n - k + 3)
+        assert ext_ipi(ext_d(z_prim, nv), n) == alg_add({}, ak, (2 * n - k + 3) * (n - k + 1))
+        # Exact identity: (k - 1) * z_prim = (2n - k + 3) * (omega ^ q_{k-1}^+) + 2(n - k + 2) * d(eta_k)
+        rhs = alg_add(
+            alg_add({}, ext_mul(om, qk, nv), 2 * n - k + 3),
             d_2eta,
             n - k + 2,
         )
-        z_bj = alg_add(
-            ext_mul(om, qk, nv),
-            ext_mul(y_2, a_m(k - 1), nv),
-            -(n - k + 2),
-        )
-        assert combo == alg_add({}, z_bj, -(k - 1))
+        assert rhs == alg_add({}, z_prim, k - 1)
 
         for l in range(2 * n):
-            dl = ext_partial(z_bj, l)
+            dl = ext_partial(z_prim, l)
             if 0 <= l < k - 1:
                 exp = alg_add(
                     ext_mul(om, alg_add({}, p_jm(l + 1, k - 1), -1), nv),
-                    ext_mul(DXf(l + n), a_m(k - 1), nv),
-                    -(n - k + 2),
+                    ext_mul(DXf(l + n), ak, nv),
+                    n - k + 2,
                 )
             elif k - 1 <= l < n:
-                exp = alg_add({}, ext_mul(DXf(l + n), a_m(k - 1), nv), -(n - k + 2))
+                exp = alg_add({}, ext_mul(DXf(l + n), ak, nv), n - k + 2)
             elif n <= l < n + k - 1:
                 exp = {}
             else:
-                exp = alg_add({}, ext_mul(DXf(l - n), a_m(k - 1), nv), n - k + 2)
+                exp = alg_add({}, ext_mul(DXf(l - n), ak, nv), -(n - k + 2))
             assert dl == exp
 
         z_checks.append({
             "n": n,
             "k": k,
-            "coeff_omega_qk": -(2 * n - 3 * k + 5),
-            "coeff_d_eta": -2 * (n - k + 2),
+            "primitive": True,
+            "coeff_omega_qk": 2 * n - k + 3,
+            "coeff_d_eta": 2 * (n - k + 2),
+            "d_coeff_omega_ak": 2 * n - k + 3,
             "derivatives_verified": 2 * n,
             "exact_match": True,
         })
 
     # Verify Fedosov commutator sum_{j=1}^n 2 d(p~_{j,n}) ^ d(x_j * omega) == 0 for even n = 2, 4, 6
+    # using the canonical Euler primitive (n - 1) * p~_{j,n} = i_E(p_{j,n}).
     y_even_checks = []
     for n in (2, 4, 6):
         nv = 2 * n
@@ -862,13 +889,18 @@ def verify_differential_identities():
         fed_sum = {}
         for j in range(1, n + 1):
             oth = [t for t in range(1, n + 1) if t != j]
-            pt = ext_mul({((0,) * nv, 0): -1 if (j % 2 == 1) else 1}, Xf(oth[0] - 1), nv)
-            for t in oth[1:]:
-                pt = ext_mul(pt, DXf(t - 1), nv)
+            pt = {}
+            for idx_t, t in enumerate(oth):
+                sgn = -1 if ((j + idx_t) % 2 == 1) else 1
+                term = ext_mul({((0,) * nv, 0): sgn}, Xf(t - 1), nv)
+                for s in oth:
+                    if s != t:
+                        term = ext_mul(term, DXf(s - 1), nv)
+                pt = alg_add(pt, term, 1)
             b = ext_mul(Xf(j - 1), om, nv)
             fed_sum = alg_add(fed_sum, ext_mul(ext_d(pt, nv), ext_d(b, nv), nv), 2)
         assert fed_sum == {}
-        y_even_checks.append({"n": n, "fedosov_sum_zero": True})
+        y_even_checks.append({"n": n, "euler_primitive": True, "fedosov_sum_zero": True})
 
     return {"z_k_identities": z_checks, "y_n_minus_1_fedosov": y_even_checks}
 
@@ -918,7 +950,10 @@ def verify_z30_in_A6():
         "n": 3,
         "k": 3,
         "sector_words": len(idx5),
-        "partial2_w3_om_matches_2_phi_a2_dx5_mod_L4_2primes": True,
+        "om2_equals_2_omega_BJ": True,
+        "w3_lifts_4_eta3": True,
+        "phi_lift4_scale": 4,
+        "partial2_w3_om2_eq_2_phi_lift4_mod_L4_2primes": True,
         "phi_a2_dx5_in_L4_plus_omega_2primes": True,
         "phi_a2_dx5_nonzero_mod_L4": True,
     }

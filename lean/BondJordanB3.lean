@@ -492,6 +492,14 @@ theorem zk_coeff_cancellation (n k : Int) :
     (2 * n - 3 * k + 5) - 2 * (n - k + 2) = -(k - 1) := by
   omega
 
+/-- For all `n, k : Int`, in the primitive generator
+    `z_k = ω ∧ q_{k-1}^+ + (n - k + 2) y ∧ a_{k-1}`, eliminating `y ∧ a_{k-1}`
+    via `2 d(q_{k-1}^+ ∧ y_BJ) = (k - 1) y ∧ a_{k-1} - 2 ω ∧ q_{k-1}^+` gives
+    the exact coefficient `(k - 1) + 2(n - k + 2) = 2n - k + 3`. -/
+theorem zk_prim_coeff_identity (n k : Int) :
+    (k - 1) + 2 * (n - k + 2) = 2 * n - k + 3 := by
+  omega
+
 /-! ## 6. Submodule lattice elimination for `F_{(1^k)}` (Bond-Jordan Thm 2.5) -/
 
 /-- The five submodules of `F_{(1^k)}` containing `X_k`, ordered by
